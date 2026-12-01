@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="SiKinerja Pro" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifest" rel="manifest" href="" />
-  <title>SiKinerja Pro | Drive Pribadi, Offline Sync & Layar Belah MyASN</title>
+  <title>SiKinerja Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,20 +44,14 @@
     body {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.13), transparent 36%),
-        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.12), transparent 40%),
-        radial-gradient(circle at 50% 92%, rgba(30, 58, 138, 0.22), transparent 50%);
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(30, 58, 138, 0.2), transparent 50%);
       color: var(--text-main);
       min-height: 100vh;
       padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
       overflow-x: hidden;
-    }
-
-    body.split-mode-active {
-      padding-bottom: 0;
-      overflow: hidden;
-      height: 100vh;
     }
 
     .glass {
@@ -65,7 +59,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-glass);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .glass-gold {
@@ -73,71 +67,67 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border-gold);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .container {
       max-width: 560px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 10px 12px;
     }
 
     .pwa-install-banner {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(16, 185, 129, 0.15));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(16, 185, 129, 0.14));
       border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
     .app-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: var(--radius-lg);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #d4af37, #997a15);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #060a12;
       font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+      font-size: 14px;
       flex-shrink: 0;
     }
 
     .brand-title { min-width: 0; }
 
     .brand-title h1 {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: linear-gradient(to right, #ffffff, #f3e5ab);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
     }
 
     .brand-title p {
@@ -151,11 +141,11 @@
     .net-pill {
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 12px;
+      padding: 2px 7px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .net-online {
@@ -172,10 +162,10 @@
 
     .private-drive-bar {
       background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 13px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -183,8 +173,8 @@
     }
 
     .private-drive-bar.active-private {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.92));
-      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.9));
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
     .section-title {
@@ -198,53 +188,52 @@
       gap: 8px;
     }
 
-    .form-group { margin-bottom: 11px; }
+    .form-group { margin-bottom: 10px; }
 
     label {
       display: block;
       font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
       background: rgba(8, 13, 24, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--text-main);
       font-size: 13px;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--gold-primary);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
     }
 
     .rekomendasi-box {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(212, 175, 55, 0.1));
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      border-radius: 12px;
-      padding: 10px 11px;
-      margin-bottom: 11px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
     }
 
     .btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: var(--radius-sm);
       border: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.12s ease, opacity 0.2s ease;
     }
 
@@ -254,29 +243,26 @@
     .btn-gold {
       background: linear-gradient(135deg, #e5c158, #b89225);
       color: #060a12;
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28);
     }
 
     .btn-emerald {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
     }
 
     .btn-blue {
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
     }
 
     .btn-outline {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
     }
 
     .btn-sm {
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 11px;
       border-radius: 8px;
       width: auto;
@@ -292,16 +278,16 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .pill-row::-webkit-scrollbar { display: none; }
 
     .pill {
-      padding: 6px 11px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       color: var(--text-muted);
       font-size: 11px;
       font-weight: 600;
@@ -316,37 +302,36 @@
     }
 
     .pill-emerald {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
       color: #a7f3d0;
     }
 
     .date-strip {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
-      padding: 4px 2px 10px 2px;
+      padding: 2px 1px 8px 1px;
       scrollbar-width: none;
     }
     .date-strip::-webkit-scrollbar { display: none; }
 
     .date-chip {
-      min-width: 42px;
-      height: 50px;
-      border-radius: 12px;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: rgba(15, 23, 42, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
       flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
     }
-
-    .date-chip span.lbl { font-size: 9px; color: var(--text-muted); }
-    .date-chip span.num { font-size: 14px; font-weight: 800; color: var(--text-main); }
 
     .date-chip.has-data::after {
       content: '';
@@ -354,21 +339,21 @@
       height: 5px;
       border-radius: 50%;
       background: var(--emerald-primary);
-      box-shadow: 0 0 6px var(--emerald-primary);
       position: absolute;
-      top: 5px;
-      right: 5px;
+      top: 4px;
+      right: 4px;
     }
 
     .date-chip.active {
       background: linear-gradient(145deg, rgba(212, 175, 55, 0.3), rgba(16, 185, 129, 0.18));
       border-color: var(--gold-primary);
+      color: var(--gold-light);
     }
 
     .camera-box {
-      border: 2px dashed rgba(212, 175, 55, 0.42);
+      border: 1.5px dashed rgba(212, 175, 55, 0.42);
       border-radius: var(--radius-md);
-      padding: 18px 12px;
+      padding: 16px 12px;
       text-align: center;
       background: rgba(10, 15, 28, 0.55);
       cursor: pointer;
@@ -376,7 +361,7 @@
 
     .preview-img {
       width: 100%;
-      max-height: 220px;
+      max-height: 210px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border-gold);
@@ -384,18 +369,18 @@
     }
 
     .link-card {
-      padding: 12px;
+      padding: 11px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .tindakan-header-box {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 9px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       margin-top: 6px;
       display: flex;
       justify-content: space-between;
@@ -404,12 +389,12 @@
     }
 
     .tindakan-header-box.is-bundle {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.94));
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(15, 23, 42, 0.92));
     }
 
     .tindakan-title-text {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.35;
@@ -417,16 +402,16 @@
     }
 
     .url-box {
-      background: rgba(5, 9, 18, 0.92);
+      background: rgba(5, 9, 18, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 7px 9px;
+      padding: 6px 8px;
       border-radius: 7px;
-      font-size: 10.5px;
+      font-size: 10px;
       color: #93c5fd;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin: 7px 0;
+      margin: 6px 0;
       font-family: monospace;
     }
 
@@ -437,116 +422,26 @@
     }
 
     .offline-queue-banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.12));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
-    /* ================= DUAL-SCREEN SPLIT WORKSPACE (IFRAME + BANTUAN HP) ================= */
-    #splitWorkspaceView {
-      position: fixed;
-      inset: 0;
-      background: var(--bg-base);
-      z-index: 950;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      width: 100vw;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .split-top-pane {
-      height: 46%;
-      min-height: 145px;
-      max-height: 75%;
-      overflow-y: auto;
-      padding: 10px 12px;
-      background: #070c16;
-    }
-
-    .split-divider {
-      height: 36px;
-      background: linear-gradient(90deg, #111827, #1e293b, #111827);
-      border-top: 1px solid var(--border-gold);
-      border-bottom: 1px solid var(--border-gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      flex-shrink: 0;
-      user-select: none;
-      touch-action: none;
-    }
-
-    .drag-grip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-light);
-      cursor: ns-resize;
-      padding: 4px 8px;
-      background: rgba(212, 175, 55, 0.15);
-      border-radius: 8px;
-    }
-
-    .split-bottom-pane {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      background: #0f172a;
-      position: relative;
-      min-height: 150px;
-    }
-
-    .browser-bar {
-      background: #0f172a;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .browser-bar select {
-      padding: 5px 8px;
-      font-size: 11px;
-      height: 30px;
-    }
-
-    .myasn-iframe {
-      width: 100%;
-      flex: 1;
-      border: none;
-      background: #ffffff;
-    }
-
-    .iframe-helper-strip {
-      background: #111827;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      padding: 7px 10px;
-      border-top: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    /* Floating Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: calc(10px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 540px;
-      border-radius: 20px;
-      padding: 6px;
+      width: calc(100% - 24px);
+      max-width: 536px;
+      border-radius: 18px;
+      padding: 5px;
       display: flex;
       justify-content: space-around;
       z-index: 900;
@@ -557,9 +452,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 7px 2px;
-      border-radius: 13px;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 12px;
       color: var(--text-muted);
       font-size: 10px;
       font-weight: 600;
@@ -575,8 +470,8 @@
 
     .nav-badge {
       position: absolute;
-      top: 3px;
-      right: 16%;
+      top: 2px;
+      right: 22%;
       background: var(--danger);
       color: white;
       font-size: 9px;
@@ -588,27 +483,27 @@
     .ios-step {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
       background: rgba(9, 14, 26, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      margin-bottom: 7px;
     }
 
     .ios-step-num {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: linear-gradient(135deg, #e5c158, #b89225);
       color: #060a12;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .ios-glyph {
@@ -616,8 +511,8 @@
       background: rgba(59, 130, 246, 0.22);
       border: 1px solid rgba(96, 165, 250, 0.45);
       color: #93c5fd;
-      padding: 1px 7px;
-      border-radius: 6px;
+      padding: 0 6px;
+      border-radius: 5px;
       font-weight: 700;
       font-size: 11px;
     }
@@ -638,7 +533,7 @@
       width: 100%;
       max-width: 460px;
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -646,32 +541,32 @@
     .code-snippet-box {
       background: #04070e;
       border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 9px;
-      padding: 8px;
+      border-radius: 8px;
+      padding: 7px;
       font-family: monospace;
       font-size: 10px;
       color: #a7f3d0;
-      height: 92px;
+      height: 84px;
       resize: none;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .toast {
       position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
+      top: calc(12px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%) translateY(-100px);
       background: rgba(15, 23, 42, 0.96);
       border: 1px solid var(--gold-primary);
       color: var(--text-main);
-      padding: 10px 16px;
-      border-radius: 24px;
-      font-size: 12px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 11.5px;
       font-weight: 600;
       z-index: 2000;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      max-width: 92vw;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease;
+      max-width: 90vw;
       text-align: center;
     }
 
@@ -679,8 +574,8 @@
     .hidden { display: none !important; }
 
     .spinner {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border: 2.5px solid rgba(0, 0, 0, 0.2);
       border-top-color: #060a12;
       border-radius: 50%;
@@ -691,17 +586,17 @@
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
     .stat-box {
       background: rgba(10, 15, 28, 0.7);
       border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 11px;
+      padding: 9px 6px;
       text-align: center;
     }
-    .stat-box .val { font-size: 18px; font-weight: 800; color: var(--gold-light); }
+    .stat-box .val { font-size: 17px; font-weight: 800; color: var(--gold-light); }
     .stat-box .lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
   </style>
 </head>
@@ -710,90 +605,85 @@
   <div id="toast" class="toast">Siap</div>
 
   <!-- ================= 1. HALAMAN LOGIN & PENDAFTARAN ================= -->
-  <div id="authView" class="container" style="padding-top: 20px;">
+  <div id="authView" class="container" style="padding-top: 18px;">
     <div id="authInstallBanner" class="pwa-install-banner">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div style="font-size: 24px;">📲</div>
-        <div>
-          <div style="font-size: 12px; font-weight: 800; color: var(--gold-light);">Pasang di Layar Utama HP</div>
-          <div style="font-size: 10.5px; color: var(--text-muted);">Akses cepat tanpa browser & support mode offline</div>
-        </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size: 18px;">📲</span>
+        <span style="font-size: 12px; font-weight: 700; color: var(--gold-light);">Pasang di Layar Utama</span>
       </div>
-      <button type="button" class="btn btn-gold btn-sm" onclick="triggerPwaInstall()">Instal Aplikasi</button>
+      <button type="button" class="btn btn-gold btn-sm" onclick="triggerPwaInstall()">Instal</button>
     </div>
 
-    <div class="glass-gold" style="padding: 22px 18px; border-radius: 22px;">
-      <div style="text-align: center; margin-bottom: 18px;">
-        <div class="brand-icon" style="width: 50px; height: 50px; margin: 0 auto 10px; font-size: 20px;">SK</div>
-        <h1 style="font-size: 19px; font-weight: 800; color: #fff;">SiKinerja Pro ASN</h1>
-        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 3px;">Dokumentasi Bundle HAIs, Tindakan Keperawatan, CPPT & Drive Pribadi</p>
+    <div class="glass-gold" style="padding: 20px 16px; border-radius: 20px;">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div class="brand-icon" style="width: 44px; height: 44px; margin: 0 auto 8px; font-size: 18px;">SK</div>
+        <h1 style="font-size: 18px; font-weight: 800; color: #fff;">SiKinerja Pro</h1>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 11px; margin-bottom: 16px;">
-        <button id="tabLoginBtn" class="btn btn-gold btn-sm" style="width: 100%;" onclick="switchAuthTab('login')">Masuk Akun</button>
-        <button id="tabRegisterBtn" class="btn btn-outline btn-sm" style="width: 100%; border: none;" onclick="switchAuthTab('register')">Daftar Baru</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; margin-bottom: 14px;">
+        <button id="tabLoginBtn" class="btn btn-gold btn-sm" style="width: 100%;" onclick="switchAuthTab('login')">Masuk</button>
+        <button id="tabRegisterBtn" class="btn btn-outline btn-sm" style="width: 100%; border: none;" onclick="switchAuthTab('register')">Daftar</button>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label>Username atau NIP</label>
-          <input type="text" id="loginUser" placeholder="Masukkan username atau NIP" required />
+          <label>Username / NIP</label>
+          <input type="text" id="loginUser" placeholder="Username atau NIP" required />
         </div>
         <div class="form-group">
           <label>Password</label>
           <input type="password" id="loginPass" placeholder="••••••••" required />
         </div>
-        <button type="submit" id="btnLoginSubmit" class="btn btn-gold">Masuk ke Aplikasi</button>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-gold">Masuk</button>
       </form>
 
       <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
         <div class="form-group">
-          <label>Nama Lengkap & Gelar</label>
-          <input type="text" id="regName" placeholder="Contoh: Ns. Budi Santoso, S.Kep." required />
+          <label>Nama & Gelar</label>
+          <input type="text" id="regName" placeholder="Ns. Budi Santoso, S.Kep." required />
         </div>
         <div class="form-group">
           <label>NIP / NRP</label>
-          <input type="text" id="regNip" placeholder="Masukkan NIP" required />
+          <input type="text" id="regNip" placeholder="NIP" required />
         </div>
         <div class="form-group">
-          <label>Ruangan / Unit Kerja</label>
-          <input type="text" id="regUnit" placeholder="Contoh: Ruang Rawat Inap / IGD" required />
+          <label>Ruangan / Unit</label>
+          <input type="text" id="regUnit" placeholder="Contoh: IGD / Rawat Inap" required />
         </div>
         <div class="form-group">
-          <label>Username Login (Huruf kecil tanpa spasi)</label>
-          <input type="text" id="regUser" placeholder="Contoh: budisantoso" required />
+          <label>Username</label>
+          <input type="text" id="regUser" placeholder="Huruf kecil tanpa spasi" required />
         </div>
         <div class="form-group">
           <label>Password</label>
           <input type="password" id="regPass" placeholder="Minimal 4 karakter" required />
         </div>
-        <button type="submit" id="btnRegSubmit" class="btn btn-emerald">Daftar Akun Baru</button>
+        <button type="submit" id="btnRegSubmit" class="btn btn-emerald">Daftar Akun</button>
       </form>
 
-      <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
-        <span id="serverBadgeText" style="font-size: 11px; color: var(--emerald-primary);">● Server Utama Terhubung</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openGasUrlModal()">Server Utama</button>
+      <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+        <span id="serverBadgeText" style="font-size: 10.5px; color: var(--emerald-primary);">● Server Aktif</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openGasUrlModal()">Server</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= 2. HALAMAN MENUNGGU PEMBAYARAN & ACC ADMIN ================= -->
-  <div id="pendingView" class="container hidden" style="padding-top: 36px;">
-    <div class="glass-gold" style="padding: 24px 18px; border-radius: 22px; text-align: center;">
-      <div style="font-size: 40px; margin-bottom: 10px;">💳</div>
-      <h2 style="font-size: 17px; color: var(--gold-light); margin-bottom: 8px;">Menunggu Aktivasi & ACC Admin</h2>
-      <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
-        Halo <strong id="pendingUserName" style="color: #fff;"></strong>, pendaftaran akun Anda telah diterima.<br><br>
-        Silakan selesaikan administrasi aktivasi aplikasi kepada Administrator (<strong>Ns. Ahmad Fudhali</strong>) agar akun Anda segera di-<strong>ACC</strong>. Setelah di-ACC, Anda dapat menautkan <strong>Google Drive Pribadi</strong> Anda langsung di dalam aplikasi.
+  <!-- ================= 2. HALAMAN MENUNGGU ACC ADMIN ================= -->
+  <div id="pendingView" class="container hidden" style="padding-top: 32px;">
+    <div class="glass-gold" style="padding: 22px 16px; border-radius: 20px; text-align: center;">
+      <div style="font-size: 34px; margin-bottom: 8px;">⏳</div>
+      <h2 style="font-size: 16px; color: var(--gold-light); margin-bottom: 6px;">Menunggu Aktivasi Admin</h2>
+      <p style="font-size: 12px; color: var(--text-muted); line-height: 1.55; margin-bottom: 16px;">
+        Halo <strong id="pendingUserName" style="color: #fff;"></strong>, silakan konfirmasi aktivasi kepada Admin (<strong>Ns. Ahmad Fudhali</strong>). Setelah di-ACC, Anda dapat langsung menautkan Google Drive pribadi.
       </p>
-      <div style="display: grid; gap: 10px;">
-        <button class="btn btn-gold" id="btnCheckStatus" onclick="checkApprovalStatus()">Cek Status ACC Sekarang</button>
-        <button class="btn btn-outline" onclick="logout()">Keluar / Ganti Akun</button>
+      <div style="display: grid; gap: 8px;">
+        <button class="btn btn-gold" id="btnCheckStatus" onclick="checkApprovalStatus()">Cek Status ACC</button>
+        <button class="btn btn-outline" onclick="logout()">Keluar</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= 3. APLIKASI UTAMA (SINGLE VIEW) ================= -->
+  <!-- ================= 3. APLIKASI UTAMA ================= -->
   <div id="mainAppView" class="container hidden">
     <header class="app-header glass">
       <div class="brand">
@@ -805,96 +695,84 @@
       </div>
       <div style="text-align: right; flex-shrink: 0;">
         <div style="display:flex; gap:5px; justify-content:flex-end; align-items:center;">
-          <button type="button" id="headerInstallBtn" onclick="triggerPwaInstall()" style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; font-size:10px; font-weight:700; padding:3px 7px; border-radius:10px; cursor:pointer;">
+          <button type="button" id="headerInstallBtn" onclick="triggerPwaInstall()" style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; font-size:10px; font-weight:700; padding:2px 7px; border-radius:8px; cursor:pointer;">
             📲 Instal
           </button>
           <span id="networkStatusPill" class="net-pill net-online">● Online</span>
         </div>
-        <div style="margin-top: 5px; display: flex; gap: 6px; justify-content: flex-end; align-items: center;">
-          <button type="button" onclick="openPrivateDriveModal()" style="background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.45); color:#6ee7b7; font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; cursor:pointer;">
-            🔒 Drive Pribadi
+        <div style="margin-top: 5px; display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
+          <button type="button" onclick="openPrivateDriveModal()" style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; cursor:pointer;">
+            🔒 Drive
           </button>
-          <button type="button" onclick="enterSplitMode()" style="background:rgba(212,175,55,0.2); border:1px solid var(--border-gold); color:var(--gold-light); font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; cursor:pointer;">
-            ◫ Layar Belah
-          </button>
-          <button type="button" onclick="logout()" style="background:none; border:none; color:var(--text-muted); font-size:10px; cursor:pointer; text-decoration:underline;">
+          <button type="button" onclick="logout()" style="background:none; border:none; color:var(--text-muted); font-size:10px; cursor:pointer;">
             Keluar
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Status Penyimpanan Google Drive Pribadi -->
+    <!-- Status Google Drive Pribadi -->
     <div id="privateDriveStatusBar" class="private-drive-bar">
-      <div style="min-width:0;">
-        <div id="privateDriveTitle" style="font-size:11.5px; font-weight:700; color:var(--gold-light);">🔐 Penyimpanan Google Drive Pribadi</div>
-        <div id="privateDriveSub" style="font-size:10px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Belum ditautkan (Ketuk Atur untuk panduan & salin skrip)</div>
+      <div style="min-width:0; display:flex; align-items:center; gap:6px;">
+        <span id="privateDriveTitle" style="font-size:11.5px; font-weight:700; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🔒 Drive Pribadi: Belum diatur</span>
       </div>
-      <button type="button" id="btnOpenPrivateSetup" class="btn btn-emerald btn-sm" style="flex-shrink:0;" onclick="openPrivateDriveModal()">Atur Skrip</button>
+      <button type="button" id="btnOpenPrivateSetup" class="btn btn-emerald btn-sm" style="flex-shrink:0;" onclick="openPrivateDriveModal()">Atur</button>
     </div>
 
     <!-- Banner Antrean Offline -->
     <div id="offlineQueueBanner" class="offline-queue-banner hidden">
-      <div>
-        <div style="font-size: 12px; font-weight: 700; color: #fcd34d;">⏳ <span id="offlineCountText">0</span> Foto Menunggu Koneksi Internet</div>
-        <div style="font-size: 10.5px; color: #fde68a;">Otomatis terkirim & terbit link saat HP kembali online.</div>
-      </div>
-      <button type="button" class="btn btn-gold btn-sm" id="btnManualSyncQueue" onclick="processOfflineQueue()">Kirim Sekarang</button>
+      <span style="font-size: 11.5px; font-weight: 700; color: #fcd34d;">⏳ <span id="offlineCountText">0</span> Foto Antre Offline</span>
+      <button type="button" class="btn btn-gold btn-sm" id="btnManualSyncQueue" onclick="processOfflineQueue()">Kirim</button>
     </div>
 
-    <!-- TAB 1: DASHBOARD POTRET KEGIATAN -->
+    <!-- TAB 1: POTRET KEGIATAN -->
     <section id="tabCapture" class="tab-content">
-      <div class="glass-gold" style="padding: 15px; border-radius: var(--radius-lg);">
+      <div class="glass-gold" style="padding: 14px; border-radius: var(--radius-lg);">
         <div class="section-title">
-          <span>📸 Potret Kegiatan & Bukti Dukung</span>
-          <span style="font-size: 10.5px; color: var(--emerald-primary);">Support Offline</span>
+          <span>📸 Potret Kegiatan</span>
         </div>
 
         <form id="captureForm" onsubmit="handleSaveOrUploadEvidence(event)">
-          <!-- Rencana Aksi SKP -->
           <div class="form-group">
-            <label>Rencana Aksi (Sesuai SKP MyASN)</label>
+            <label>Rencana Aksi</label>
             <select id="rencanaAksiSelect" required onchange="onRencanaAksiChange()">
-              <option value="Melakukan bundle HAIs">1. Melakukan bundle HAIs (Pencegahan Infeksi)</option>
-              <option value="Melakukan tindakan keperawatan sesuai SPO">2. Melakukan tindakan keperawatan sesuai SPO (CPPT)</option>
-              <option value="Memberikan asuhan keperawatan">3. Memberikan asuhan keperawatan (Dokumentasi CPPT)</option>
-              <option value="Melaksanakan pencegahan resiko jatuh">4. Melaksanakan pencegahan resiko jatuh (CPPT)</option>
+              <option value="Melakukan bundle HAIs">1. Melakukan bundle HAIs</option>
+              <option value="Melakukan tindakan keperawatan sesuai SPO">2. Melakukan tindakan keperawatan sesuai SPO</option>
+              <option value="Memberikan asuhan keperawatan">3. Memberikan asuhan keperawatan</option>
+              <option value="Melaksanakan pencegahan resiko jatuh">4. Melaksanakan pencegahan resiko jatuh</option>
               <option value="Melaksanakan studi kasus">5. Melaksanakan studi kasus</option>
               <option value="Melaksanakan ronde keperawatan">6. Melaksanakan ronde keperawatan</option>
               <option value="Rapat rutin ruangan">7. Rapat rutin ruangan</option>
-              <option value="CUSTOM">+ Ketik Rencana Aksi Lainnya...</option>
+              <option value="CUSTOM">+ Lainnya...</option>
             </select>
-            <input type="text" id="customRencanaInput" class="hidden" style="margin-top: 7px;" placeholder="Tulis nama Rencana Aksi..." />
+            <input type="text" id="customRencanaInput" class="hidden" style="margin-top: 6px;" placeholder="Nama Rencana Aksi..." />
           </div>
 
-          <!-- KHUSUS BUNDLE HAIs: KOLOM REKOMENDASI (Tampil di Atas Link sebagai Judul Link) -->
+          <!-- Kolom Rekomendasi Bundle HAIs -->
           <div id="bundleRekomendasiGroup" class="rekomendasi-box">
-            <label style="color: #6ee7b7; font-size: 11.5px; font-weight: 700;">
-              🛡️ Kolom Rekomendasi Bundle HAIs (Tampil di Atas Link sebagai Judul)
-            </label>
-            <input type="text" id="bundleRekomendasiInput" value="Pencegahan infeksi - Kepatuhan Bundle HAIs & Hand Hygiene" placeholder="Ketik rekomendasi pencegahan infeksi / bundle HAIs..." />
-            <div style="font-size: 10px; color: var(--text-muted); margin: 5px 0 4px;">Pilihan cepat rekomendasi IPC / Bundle HAIs:</div>
-            <div class="pill-row">
+            <label style="color: #6ee7b7; font-weight: 700;">🛡️ Rekomendasi Bundle HAIs</label>
+            <input type="text" id="bundleRekomendasiInput" value="Pencegahan infeksi - Kepatuhan Bundle HAIs & Hand Hygiene" placeholder="Ketik rekomendasi..." />
+            <div class="pill-row" style="margin-top: 6px;">
               <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Pencegahan infeksi')">Pencegahan infeksi</button>
               <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi Bundle VAP: Elevasi kepala 30-45° & oral hygiene')">Bundle VAP</button>
               <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi Bundle IADP: Aseptik hub & perawatan dressing kateter')">Bundle IADP</button>
               <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi Bundle ISK: Fiksasi kateter & pertahankan sistem tertutup')">Bundle ISK</button>
               <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi Bundle IDO: Perawatan luka aseptik sesuai SPO')">Bundle IDO</button>
-              <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi IPC: Audit kepatuhan Hand Hygiene & APD ruangan')">Audit Hand Hygiene & APD</button>
+              <button type="button" class="pill pill-emerald" onclick="setRekomendasiPreset('Rekomendasi IPC: Audit kepatuhan Hand Hygiene & APD ruangan')">Hand Hygiene & APD</button>
             </div>
           </div>
 
-          <!-- UNTUK RENCANA AKSI SELAIN BUNDLE HAIs: NAMA TINDAKAN / CPPT / STUDI KASUS -->
+          <!-- Nama Tindakan / CPPT -->
           <div id="tindakanCpptGroup" class="form-group hidden">
-            <label>Nama Tindakan Keperawatan / CPPT / Studi Kasus (Tampil di Atas Link)</label>
-            <input type="text" id="evNote" value="melakukan perawatan luka" placeholder="Ketik atau pilih tindakan/CPPT di bawah..." />
+            <label>🩺 Nama Tindakan / CPPT</label>
+            <input type="text" id="evNote" value="melakukan perawatan luka" placeholder="Ketik tindakan..." />
             <div class="pill-row" style="margin-top: 6px;">
               <button type="button" class="pill" onclick="setTindakanPreset('dokumentasi keperawatan')">dokumentasi keperawatan</button>
-              <button type="button" class="pill" onclick="setTindakanPreset('melakukan perawatan luka')">melakukan perawatan luka</button>
+              <button type="button" class="pill" onclick="setTindakanPreset('melakukan perawatan luka')">perawatan luka</button>
               <button type="button" class="pill" onclick="setTindakanPreset('STUDI KASUS')">STUDI KASUS</button>
-              <button type="button" class="pill" onclick="setTindakanPreset('rapat rutin via zoom')">rapat rutin via zoom</button>
-              <button type="button" class="pill" onclick="setTindakanPreset('pemasangan infus & terapi IV sesuai SPO')">pemasangan infus & terapi IV</button>
-              <button type="button" class="pill" onclick="setTindakanPreset('asesmen & pencegahan resiko jatuh (CPPT)')">pencegahan resiko jatuh (CPPT)</button>
+              <button type="button" class="pill" onclick="setTindakanPreset('rapat rutin via zoom')">rapat via zoom</button>
+              <button type="button" class="pill" onclick="setTindakanPreset('pemasangan infus & terapi IV sesuai SPO')">pemasangan infus</button>
+              <button type="button" class="pill" onclick="setTindakanPreset('asesmen & pencegahan resiko jatuh (CPPT)')">resiko jatuh (CPPT)</button>
               <button type="button" class="pill" onclick="setTindakanPreset('ronde keperawatan ruangan')">ronde keperawatan</button>
             </div>
           </div>
@@ -921,52 +799,50 @@
           </div>
 
           <div class="form-group">
-            <label>Foto Bukti Dukung</label>
+            <label>Foto Bukti</label>
             <div class="camera-box" onclick="document.getElementById('cameraInput').click()">
               <div id="cameraPlaceholder">
-                <div style="font-size: 28px; margin-bottom: 4px;">📷</div>
-                <div style="font-size: 12.5px; font-weight: 700; color: var(--gold-light);">Ketuk untuk Potret dari Kamera HP</div>
-                <div style="font-size: 10.5px; color: var(--text-muted); margin-top: 3px;">Bisa dipakai saat offline; link otomatis dibuat saat online</div>
+                <div style="font-size: 26px; margin-bottom: 3px;">📷</div>
+                <div style="font-size: 12px; font-weight: 700; color: var(--gold-light);">Ketuk untuk Potret</div>
               </div>
-              <img id="photoPreview" class="preview-img" alt="Preview Tindakan" />
+              <img id="photoPreview" class="preview-img" alt="Preview" />
             </div>
             <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleImageSelected(event)" />
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 7px;">
-              <label style="display: flex; align-items: center; gap: 5px; margin: 0; cursor: pointer; font-size: 10.5px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+              <label style="display: flex; align-items: center; gap: 5px; margin: 0; cursor: pointer; font-size: 11px;">
                 <input type="checkbox" id="watermarkToggle" checked style="width: auto;" />
-                Stempel nama, rekomendasi/tindakan & tanggal
+                Stempel foto
               </label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openGalleryPicker()">Pilih Galeri</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openGalleryPicker()">Galeri</button>
             </div>
           </div>
 
           <button type="submit" id="btnUploadSubmit" class="btn btn-gold">
-            <span>🚀 Simpan & Generate Link Drive</span>
+            <span>🚀 Simpan & Buat Link</span>
           </button>
         </form>
       </div>
     </section>
 
-    <!-- TAB 2: DASHBOARD LINK -->
+    <!-- TAB 2: DAFTAR LINK -->
     <section id="tabLinks" class="tab-content hidden">
-      <div class="glass" style="padding: 14px; border-radius: var(--radius-lg); margin-bottom: 12px;">
+      <div class="glass" style="padding: 12px; border-radius: var(--radius-lg); margin-bottom: 10px;">
         <div class="section-title">
-          <span>🔗 Dashboard Judul & Link E-Kinerja</span>
+          <span>🔗 Daftar Link</span>
           <div style="display:flex; gap:5px; align-items:center;">
-            <input type="month" id="filterMonth" style="width: auto; padding: 5px 8px; font-size: 11px;" onchange="selectQuickRange('MONTH')" />
-            <button type="button" class="btn btn-outline btn-sm" onclick="syncLinksFromCloud()" title="Sinkronkan">↻</button>
+            <input type="month" id="filterMonth" style="width: auto; padding: 4px 7px; font-size: 11px;" onchange="selectQuickRange('MONTH')" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="syncLinksFromCloud()">↻</button>
           </div>
         </div>
 
         <div class="pill-row" style="margin-bottom: 8px;">
-          <button type="button" id="pill3Days" class="pill active" onclick="selectQuickRange('3DAYS')">⚡ 3 Hari Terakhir</button>
-          <button type="button" id="pillAllMonth" class="pill" onclick="selectQuickRange('MONTH')">📅 Semua Bulan Ini</button>
-          <button type="button" class="pill" style="color:#f3e5ab; border-color:var(--border-gold);" onclick="enterSplitMode()">◫ Buka Layar Belah</button>
+          <button type="button" id="pill3Days" class="pill active" onclick="selectQuickRange('3DAYS')">3 Hari Terakhir</button>
+          <button type="button" id="pillAllMonth" class="pill" onclick="selectQuickRange('MONTH')">Bulan Ini</button>
         </div>
 
         <div id="dateStripContainer" class="date-strip"></div>
 
-        <select id="filterAksiSelect" onchange="renderDashboardLinks()" style="font-size: 11.5px; padding: 8px 10px; margin-top: 2px;">
+        <select id="filterAksiSelect" onchange="renderDashboardLinks()" style="font-size: 11.5px; padding: 7px 9px;">
           <option value="ALL">Semua Rencana Aksi</option>
           <option value="Melakukan bundle HAIs">Melakukan bundle HAIs</option>
           <option value="Melakukan tindakan keperawatan sesuai SPO">Melakukan tindakan keperawatan sesuai SPO</option>
@@ -977,312 +853,217 @@
           <option value="Rapat rutin ruangan">Rapat rutin ruangan</option>
         </select>
 
-        <div id="masterFolderBanner" class="hidden" style="margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.35);">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <div style="overflow:hidden;">
-              <div style="font-size: 10.5px; font-weight: 700; color: #6ee7b7;">📁 Link Folder (Tambahan Bukti Dukung)</div>
-              <div id="masterFolderUrlText" style="font-size: 10px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></div>
-            </div>
-            <button type="button" class="btn btn-emerald btn-sm" onclick="copyMasterFolderUrl()">Salin Folder</button>
-          </div>
+        <div id="masterFolderBanner" class="hidden" style="margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span id="masterFolderUrlText" style="font-size: 10.5px; color: #6ee7b7; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">📁 Folder Kegiatan</span>
+          <button type="button" class="btn btn-emerald btn-sm" style="flex-shrink:0;" onclick="copyMasterFolderUrl()">Salin Folder</button>
         </div>
       </div>
 
       <div id="linksListContainer"></div>
     </section>
 
-    <!-- TAB 3: DASHBOARD KHUSUS ADMIN -->
+    <!-- TAB 3: ADMIN ACC -->
     <section id="tabAdmin" class="tab-content hidden">
-      <div class="glass-gold" style="padding: 16px; border-radius: var(--radius-lg);">
+      <div class="glass-gold" style="padding: 14px; border-radius: var(--radius-lg);">
         <div class="section-title">
-          <span>🛡️ Dashboard Admin ACC & Pembayaran</span>
+          <span>🛡️ Admin ACC</span>
           <button type="button" class="btn btn-outline btn-sm" onclick="fetchAdminUsers()">Refresh</button>
         </div>
 
         <div class="stat-grid">
           <div class="stat-box">
             <div class="val" id="statTotalUsers">0</div>
-            <div class="lbl">Total User</div>
+            <div class="lbl">Total</div>
           </div>
           <div class="stat-box">
             <div class="val" style="color: var(--emerald-primary);" id="statActiveUsers">0</div>
-            <div class="lbl">Lunas / Aktif</div>
+            <div class="lbl">Aktif</div>
           </div>
           <div class="stat-box">
             <div class="val" style="color: var(--warning);" id="statPendingUsers">0</div>
-            <div class="lbl">Menunggu ACC</div>
+            <div class="lbl">Pending</div>
           </div>
         </div>
 
-        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
-          Setujui (<strong>ACC Lunas</strong>) pendaftar yang sudah menyelesaikan pembayaran agar akun mereka aktif dan dapat menautkan Google Drive pribadi.
-        </p>
         <div id="adminUsersList"></div>
       </div>
     </section>
   </div>
 
-  <!-- ================= 4. WORKSPACE LAYAR BELAH (IFRAME + BANTUAN SPLIT HP) ================= -->
-  <div id="splitWorkspaceView" class="hidden">
-    <div id="splitTopPane" class="split-top-pane">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <span style="font-size:12px; font-weight:800; color:var(--gold-light);">🔗 Layar Atas: Salin Rekomendasi / Tindakan & Link</span>
-        <button type="button" class="btn btn-danger btn-sm" onclick="exitSplitMode()">✕ Tutup Layar Belah</button>
-      </div>
-
-      <div id="splitDateStrip" class="date-strip" style="padding-bottom:6px;"></div>
-      <div id="splitLinksContainer"></div>
-    </div>
-
-    <div id="splitDivider" class="split-divider">
-      <div class="drag-grip" id="dragGripHandle">⇕ Geser Batas</div>
-      <div style="display:flex; gap:5px;">
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:10px;" onclick="setSplitRatio(46)">50:50</button>
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:10px;" onclick="setSplitRatio(28)">Bawah Luas</button>
-        <a id="externalMyAsnBtn" href="https://kinerja.bkn.go.id" target="_blank" class="btn btn-gold btn-sm" style="padding:4px 8px; font-size:10px; text-decoration:none;">Tab Penuh ↗</a>
-      </div>
-    </div>
-
-    <div class="split-bottom-pane">
-      <div class="browser-bar">
-        <span style="font-size:11px; color:var(--gold-light); font-weight:700; white-space:nowrap;">🌐 MyASN:</span>
-        <select id="myAsnUrlSelector" onchange="changeMyAsnUrl()">
-          <option value="https://kinerja.bkn.go.id">https://kinerja.bkn.go.id (E-Kinerja BKN)</option>
-          <option value="https://asndigital.bkn.go.id">https://asndigital.bkn.go.id (ASN Digital SSO)</option>
-        </select>
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;" onclick="reloadMyAsnFrame()">↻</button>
-      </div>
-
-      <iframe id="myAsnIframe" class="myasn-iframe" src="about:blank" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
-
-      <div class="iframe-helper-strip">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <span style="color:#fcd34d; font-weight:600;">ℹ️ Jika BKN menolak iframe di HP:</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:10px;" onclick="togglePhoneSplitTip()">📱 Cara Split HP</button>
-            <a id="bottomTabOpenLink" href="https://kinerja.bkn.go.id" target="_blank" class="btn btn-emerald btn-sm" style="padding:3px 7px; font-size:10px; text-decoration:none;">Buka Tab ↗</a>
-          </div>
-        </div>
-        <div id="phoneSplitTipBox" class="hidden" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12); color:#cbd5e1; line-height:1.45;">
-          1. Ketuk <strong>Buka Tab ↗</strong> agar <code>kinerja.bkn.go.id</code> terbuka di tab Chrome.<br>
-          2. Tekan tombol <strong>Recent Apps (▢)</strong> di HP Anda → ketuk ikon <strong>SiKinerja Pro</strong> di atas kartu aplikasi → pilih <strong>Layar Belah (Split Screen)</strong> atau <strong>Jendela Mengambang</strong>, lalu pilih tab Chrome MyASN di sisi satunya.<br>
-          <em>(Catatan: Jika memakai APK WebView atau browser Kiwi/Lemur dengan ekstensi Ignore X-Frame-Headers, layar bawah ini langsung memuat MyASN).</em>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- FLOATING BOTTOM NAVIGATION -->
   <nav id="bottomNav" class="bottom-nav glass hidden">
     <div class="nav-item active" data-tab="capture" onclick="switchTab('capture')">
-      <span style="font-size: 17px;">📸</span>
+      <span style="font-size: 16px;">📸</span>
       <span>Potret</span>
       <span id="navOfflineBadge" class="nav-badge hidden" style="background:var(--warning); color:#000;">0</span>
     </div>
     <div class="nav-item" data-tab="links" onclick="switchTab('links')">
-      <span style="font-size: 17px;">🔗</span>
-      <span>Dashboard Link</span>
-    </div>
-    <div class="nav-item" data-tab="split" onclick="enterSplitMode()">
-      <span style="font-size: 17px;">◫</span>
-      <span>Layar Belah</span>
+      <span style="font-size: 16px;">🔗</span>
+      <span>Link</span>
     </div>
     <div class="nav-item" data-tab="private" onclick="openPrivateDriveModal()">
-      <span style="font-size: 17px;">🔒</span>
-      <span>Drive Pribadi</span>
+      <span style="font-size: 16px;">🔒</span>
+      <span>Drive</span>
     </div>
     <div id="navAdminItem" class="nav-item hidden" data-tab="admin" onclick="switchTab('admin')">
-      <span style="font-size: 17px;">🛡️</span>
-      <span>Admin ACC</span>
+      <span style="font-size: 16px;">🛡️</span>
+      <span>Admin</span>
       <span id="pendingCountBadge" class="nav-badge hidden">0</span>
     </div>
   </nav>
 
-  <!-- MODAL: SETUP GOOGLE DRIVE PRIBADI (SKRIP PER USER DI DALAM AKUN) -->
+  <!-- MODAL: SETUP GOOGLE DRIVE PRIBADI -->
   <div id="privateDriveModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="font-size:15px; color:var(--gold-light);">🔒 Setup Google Drive Pribadi</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:14.5px; color:var(--gold-light);">🔒 Google Drive Pribadi</h3>
         <button type="button" onclick="closeModal('privateDriveModal')" style="background:none; border:none; color:var(--text-muted); font-size:16px; cursor:pointer;">✕</button>
       </div>
-      <p style="font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
-        Tautkan skrip Google Apps Script milik Anda sendiri agar semua foto & folder tersimpan <strong>100% di Google Drive pribadi Anda</strong> (bebas kuota & privasi terjaga).
-      </p>
 
-      <!-- Langkah 1 -->
       <div class="ios-step">
         <div class="ios-step-num">1</div>
-        <div style="font-size:11.5px; line-height:1.45; width:100%;">
-          Buka halaman <strong>Google Apps Script</strong>, login dengan akun Google Anda, lalu tekan <strong>+ Proyek Baru (New Project)</strong>.
-          <div style="margin-top:6px;">
-            <a href="https://script.google.com/home/start" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">🌐 Buka Google Apps Script ↗</a>
+        <div style="font-size:11.5px; line-height:1.4; width:100%;">
+          Buka Google Apps Script, login, lalu buat <strong>+ Proyek Baru</strong>.
+          <div style="margin-top:5px;">
+            <a href="https://script.google.com/home/start" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">Buka Apps Script ↗</a>
           </div>
         </div>
       </div>
 
-      <!-- Langkah 2 & 3 -->
       <div class="ios-step">
         <div class="ios-step-num">2</div>
-        <div style="font-size:11.5px; line-height:1.45; width:100%;">
-          Hapus semua tulisan bawaan (<code>function myFunction() {}</code>) di editor, lalu <strong>salin & tempel</strong> kode skrip di bawah ini:
+        <div style="font-size:11.5px; line-height:1.4; width:100%;">
+          Hapus isi editor bawaan, lalu tempel kode ini:
           <textarea id="personalScriptCodeBox" class="code-snippet-box" readonly></textarea>
-          <button type="button" class="btn btn-emerald btn-sm" style="margin-top:6px; width:100%;" onclick="copyPersonalScriptCode()">
-            📋 Salin Kode Script Pribadi
+          <button type="button" class="btn btn-emerald btn-sm" style="margin-top:5px; width:100%;" onclick="copyPersonalScriptCode()">
+            📋 Salin Kode Script
           </button>
         </div>
       </div>
 
-      <!-- Langkah 4 -->
       <div class="ios-step">
         <div class="ios-step-num">3</div>
-        <div style="font-size:11.5px; line-height:1.45;">
-          Klik tombol <strong>Terapkan (Deploy)</strong> di pojok kanan atas → <strong>Deployment Baru (New deployment)</strong> → pilih jenis <strong>Aplikasi Web (Web app)</strong> → pada bagian <em>Yang memiliki akses (Who has access)</em> pilih <strong>Siapa saja (Anyone)</strong> → klik <strong>Terapkan</strong> & izinkan akses Google Drive (<em>Lanjutan / Advanced → Buka proyek</em>).
+        <div style="font-size:11.5px; line-height:1.4;">
+          Klik <strong>Terapkan (Deploy)</strong> → <strong>Deployment Baru</strong> → <strong>Aplikasi Web</strong> → Akses: <strong>Siapa saja (Anyone)</strong> → <strong>Terapkan</strong> & izinkan akses Drive.
         </div>
       </div>
 
-      <!-- Langkah 5 -->
       <div class="ios-step">
         <div class="ios-step-num">4</div>
-        <div style="font-size:11.5px; line-height:1.45; width:100%;">
-          Salin <strong>URL Aplikasi Web</strong> (berakhiran <code>/exec</code>) dan tempel di kolom ini:
-          <input type="url" id="personalGasUrlInput" style="margin-top:6px; font-size:11.5px;" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div style="font-size:11.5px; line-height:1.4; width:100%;">
+          Tempel URL Web App (<code>/exec</code>):
+          <input type="url" id="personalGasUrlInput" style="margin-top:5px; font-size:11.5px;" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-        <button type="button" class="btn btn-outline" onclick="clearPersonalGasUrl()">Pakai Default</button>
-        <button type="button" id="btnSavePersonalGas" class="btn btn-gold" onclick="saveAndTestPersonalGasUrl()">✅ Simpan & Tes</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+        <button type="button" class="btn btn-outline" onclick="clearPersonalGasUrl()">Default</button>
+        <button type="button" id="btnSavePersonalGas" class="btn btn-gold" onclick="saveAndTestPersonalGasUrl()">Simpan & Tes</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: HASIL JUDUL (REKOMENDASI/TINDAKAN) & LINK OTOMATIS TERBIT -->
+  <!-- MODAL: HASIL LINK TERBIT -->
   <div id="resultModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
-      <div style="text-align: center; margin-bottom: 12px;">
-        <div style="font-size: 34px;">✅</div>
-        <h3 style="font-size: 16px; color: var(--gold-light); margin-top: 4px;">Judul & Link Drive Siap!</h3>
-        <p style="font-size: 11px; color: var(--text-muted);">Salin Judul (Rekomendasi / Tindakan / CPPT) lalu salin Link Drive di bawahnya.</p>
+      <div style="text-align: center; margin-bottom: 10px;">
+        <div style="font-size: 28px;">✅</div>
+        <h3 style="font-size: 15px; color: var(--gold-light); margin-top: 3px;">Link Drive Siap</h3>
       </div>
 
       <div class="form-group">
-        <label id="modalTitleLabel">1. Judul di Atas Link (Kolom Kegiatan MyASN):</label>
+        <label id="modalTitleLabel">Judul Kegiatan:</label>
         <div class="tindakan-header-box" style="margin-top:0;">
           <div id="modalTindakanName" class="tindakan-title-text"></div>
-          <button type="button" class="btn btn-blue btn-sm" style="flex-shrink:0;" onclick="copyText(document.getElementById('modalTindakanName').innerText, 'Judul / Rekomendasi disalin!')">
-            📋 Salin
+          <button type="button" class="btn btn-blue btn-sm" style="flex-shrink:0;" onclick="copyText(document.getElementById('modalTindakanName').innerText, 'Judul disalin!')">
+            Salin
           </button>
         </div>
       </div>
 
-      <div class="form-group" style="margin-top: 10px;">
-        <label>2. Link Foto Bukti Dukung (Kolom Eviden MyASN):</label>
+      <div class="form-group">
+        <label>Link Foto:</label>
         <div id="modalFileUrl" class="url-box"></div>
-        <button class="btn btn-gold" onclick="copyText(document.getElementById('modalFileUrl').innerText, 'Link Foto berhasil disalin!')">
+        <button class="btn btn-gold" onclick="copyText(document.getElementById('modalFileUrl').innerText, 'Link Foto disalin!')">
           🔗 Salin Link Foto
         </button>
       </div>
 
-      <div class="form-group" style="margin-top: 10px;">
-        <label>3. Link Folder Kegiatan (Tambahan Bukti Dukung):</label>
+      <div class="form-group">
+        <label>Link Folder:</label>
         <div id="modalFolderUrl" class="url-box"></div>
-        <button class="btn btn-emerald" onclick="copyText(document.getElementById('modalFolderUrl').innerText, 'Link Folder berhasil disalin!')">
+        <button class="btn btn-emerald" onclick="copyText(document.getElementById('modalFolderUrl').innerText, 'Link Folder disalin!')">
           📁 Salin Link Folder
         </button>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-        <button class="btn btn-outline" onclick="closeModal('resultModal')">Tutup</button>
-        <button class="btn btn-gold" onclick="closeModal('resultModal'); enterSplitMode();">◫ Layar Belah</button>
-      </div>
+      <button class="btn btn-outline" style="margin-top:4px;" onclick="closeModal('resultModal')">Tutup</button>
     </div>
   </div>
 
-  <!-- MODAL: PANDUAN INSTALASI APPLE iOS (SAFARI) & BROWSER -->
+  <!-- MODAL: PANDUAN INSTALASI IOS / BROWSER -->
   <div id="installGuideModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
-      <div style="text-align: center; margin-bottom: 14px;">
-        <div style="font-size: 34px;" id="installGuideEmoji">🍎</div>
-        <h3 style="font-size: 16px; color: var(--gold-light); margin-top: 4px;" id="installGuideTitle">Pasang di Layar Utama iPhone / iPad</h3>
-        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 3px;" id="installGuideSub">Ikuti 3 langkah mudah berikut agar menjadi aplikasi layar penuh:</p>
+      <div style="text-align: center; margin-bottom: 12px;">
+        <div style="font-size: 30px;" id="installGuideEmoji">🍎</div>
+        <h3 style="font-size: 15px; color: var(--gold-light); margin-top: 3px;" id="installGuideTitle">Pasang di Layar Utama</h3>
       </div>
 
-      <div id="inAppBrowserAlert" class="hidden" style="background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 11px; padding: 10px; margin-bottom: 12px; font-size: 11.5px; color: #fca5a5;">
-        ⚠️ Anda sedang membuka link ini di dalam browser WhatsApp/aplikasi lain. Ketuk ikon <strong>Safari / Chrome</strong> di pojok kanan bawah terlebih dahulu sebelum memasang ke layar utama.
+      <div id="inAppBrowserAlert" class="hidden" style="background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 10px; padding: 8px; margin-bottom: 10px; font-size: 11px; color: #fca5a5;">
+        Buka tautan ini di <strong>Safari / Chrome</strong> terlebih dahulu.
       </div>
 
       <div id="iosStepsContainer">
         <div class="ios-step">
           <div class="ios-step-num">1</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Pastikan halaman ini dibuka menggunakan browser <strong>Safari</strong> di iPhone atau iPad Anda.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Buka di browser <strong>Safari</strong>.</div>
         </div>
         <div class="ios-step">
           <div class="ios-step-num">2</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Ketuk tombol <strong>Bagikan (Share)</strong> <span class="ios-glyph">⍐</span> pada bilah menu bawah Safari.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Ketuk <strong>Bagikan (Share)</strong> <span class="ios-glyph">⍐</span> di menu bawah.</div>
         </div>
         <div class="ios-step">
           <div class="ios-step-num">3</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Geser menu ke bawah, pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong> <span class="ios-glyph">⊞</span>, lalu ketuk <strong>Tambah (Add)</strong> di pojok kanan atas.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Pilih <strong>Tambah ke Layar Utama</strong> <span class="ios-glyph">⊞</span> → <strong>Tambah</strong>.</div>
         </div>
       </div>
 
       <div id="androidFallbackSteps" class="hidden">
         <div class="ios-step">
           <div class="ios-step-num">1</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Buka halaman ini menggunakan browser <strong>Google Chrome</strong> atau <strong>Samsung Internet</strong>.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Buka di <strong>Google Chrome</strong>.</div>
         </div>
         <div class="ios-step">
           <div class="ios-step-num">2</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Ketuk ikon menu <strong>Titik Tiga (⋮)</strong> di pojok kanan atas browser.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Ketuk menu <strong>Titik Tiga (⋮)</strong> di pojok kanan atas.</div>
         </div>
         <div class="ios-step">
           <div class="ios-step-num">3</div>
-          <div style="font-size: 12px; line-height: 1.5; color: var(--text-main);">
-            Pilih <strong>Instal aplikasi (Install app)</strong> atau <strong>Tambahkan ke layar utama</strong>, lalu konfirmasi <strong>Instal</strong>.
-          </div>
+          <div style="font-size: 11.5px; line-height: 1.45;">Pilih <strong>Instal aplikasi</strong> / <strong>Tambahkan ke layar utama</strong>.</div>
         </div>
       </div>
 
-      <button type="button" class="btn btn-gold" style="margin-top: 8px;" onclick="closeModal('installGuideModal')">Saya Mengerti</button>
+      <button type="button" class="btn btn-gold" style="margin-top: 6px;" onclick="closeModal('installGuideModal')">Tutup</button>
     </div>
   </div>
 
-  <!-- MODAL: PENGATURAN URL SERVER UTAMA (LOGIN & ACC) -->
+  <!-- MODAL: URL SERVER UTAMA -->
   <div id="gasUrlModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
-      <h3 style="font-size: 15px; color: var(--gold-light); margin-bottom: 8px;">⚙️ URL Server Utama (Login & ACC)</h3>
-      <p style="font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
-        URL Web App utama untuk autentikasi login dan persetujuan Admin:
-      </p>
+      <h3 style="font-size: 14.5px; color: var(--gold-light); margin-bottom: 8px;">⚙️ URL Server Utama</h3>
       <div class="form-group">
         <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
         <button class="btn btn-outline" onclick="closeModal('gasUrlModal')">Batal</button>
-        <button class="btn btn-gold" onclick="saveGasUrlLocal()">Simpan URL</button>
+        <button class="btn btn-gold" onclick="saveGasUrlLocal()">Simpan</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // URL WEB APP SERVER UTAMA (LOGIN, REGISTER & ADMIN ACC)
-    // =========================================================================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbynUf93fFHCOFY8lbIvBqHnlF-Nr2Zw-CCv8dhX0-nc8VB98PX4ZnIilnvp-Zxn605l/exec";
 
-    // =========================================================================
-    // TEMPLATE KODE APPS SCRIPT PRIBADI UNTUK DI-COPY USER DI DALAM AKUNNYA
-    // =========================================================================
     const PERSONAL_GAS_TEMPLATE = `function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
@@ -1296,7 +1077,7 @@
     var dbFile = dbFiles.hasNext() ? dbFiles.next() : rootFolder.createFile(dbFileName, "[]", MimeType.PLAIN_TEXT);
 
     if (action === "ping") {
-      return jsonOut({ status: "success", message: "Terhubung ke Google Drive Pribadi!" });
+      return jsonOut({ status: "success", message: "Terhubung!" });
     }
 
     if (action === "upload") {
@@ -1368,11 +1149,10 @@ function jsonOut(obj) {
     }
 
     function copyFromBtn(btnEl, toastMsg) {
-      const val = btnEl.getAttribute('data-copy') || '';
-      copyText(val, toastMsg);
+      copyText(btnEl.getAttribute('data-copy') || '', toastMsg);
     }
 
-    // ================= URL SERVER UTAMA VS URL DRIVE PRIBADI USER =================
+    // ================= SERVER & DRIVE PRIBADI =================
     function getAuthGasUrl() {
       const saved = (localStorage.getItem('sikinerja_gas_url') || '').trim();
       return saved || GAS_WEBAPP_URL;
@@ -1392,23 +1172,20 @@ function jsonOut(obj) {
       const pUrl = getPersonalGasUrl();
       const bar = document.getElementById('privateDriveStatusBar');
       const title = document.getElementById('privateDriveTitle');
-      const sub = document.getElementById('privateDriveSub');
       const btn = document.getElementById('btnOpenPrivateSetup');
 
       if (pUrl) {
         bar.classList.add('active-private');
         title.style.color = '#6ee7b7';
-        title.innerText = '✅ Tersambung ke Google Drive Pribadi Anda';
-        sub.innerText = pUrl;
+        title.innerText = '✅ Drive Pribadi Aktif';
         btn.className = 'btn btn-outline btn-sm';
-        btn.innerText = 'Ubah Skrip';
+        btn.innerText = 'Ubah';
       } else {
         bar.classList.remove('active-private');
         title.style.color = 'var(--gold-light)';
-        title.innerText = '🔐 Penyimpanan Google Drive Pribadi';
-        sub.innerText = 'Belum ditautkan (Ketuk Atur untuk panduan & salin skrip)';
+        title.innerText = '🔒 Drive Pribadi: Belum diatur';
         btn.className = 'btn btn-emerald btn-sm';
-        btn.innerText = 'Atur Skrip';
+        btn.innerText = 'Atur';
       }
     }
 
@@ -1420,35 +1197,35 @@ function jsonOut(obj) {
     }
 
     function copyPersonalScriptCode() {
-      copyText(PERSONAL_GAS_TEMPLATE, '✅ Kode Script Pribadi disalin! Tempel di Google Apps Script.');
+      copyText(PERSONAL_GAS_TEMPLATE, 'Kode script disalin!');
     }
 
     async function saveAndTestPersonalGasUrl() {
       if (!currentUser) return;
       const inputUrl = document.getElementById('personalGasUrlInput').value.trim();
       if (!inputUrl || !inputUrl.startsWith('https://script.google.com/')) {
-        showToast('⚠️ Masukkan URL Google Apps Script yang valid (berakhiran /exec)!');
+        showToast('URL Apps Script tidak valid!');
         return;
       }
 
       const btn = document.getElementById('btnSavePersonalGas');
       btn.disabled = true;
-      btn.innerText = 'Mengetes Koneksi...';
+      btn.innerText = 'Mengetes...';
 
       try {
         const res = await callStorageBackend({ action: 'ping' }, inputUrl);
-        if (res.status !== 'success') throw new Error(res.message || 'Gagal terhubung');
+        if (res.status !== 'success') throw new Error(res.message || 'Gagal');
 
         localStorage.setItem(`sikinerja_personal_gas_${currentUser.username}`, inputUrl);
         updatePrivateDriveStatusUI();
         closeModal('privateDriveModal');
-        showToast('🎉 Google Drive Pribadi aktif! Semua foto tersimpan di Drive Anda.');
+        showToast('✅ Drive Pribadi terhubung!');
         syncLinksFromCloud(true);
       } catch (err) {
-        showToast('❌ Gagal terhubung. Pastikan akses Deploy dipilih "Siapa saja (Anyone)".');
+        showToast('❌ Gagal terhubung. Pastikan akses Deploy: Siapa saja.');
       } finally {
         btn.disabled = false;
-        btn.innerText = '✅ Simpan & Tes';
+        btn.innerText = 'Simpan & Tes';
       }
     }
 
@@ -1458,10 +1235,10 @@ function jsonOut(obj) {
       document.getElementById('personalGasUrlInput').value = '';
       updatePrivateDriveStatusUI();
       closeModal('privateDriveModal');
-      showToast('Kembali menggunakan penyimpanan server default.');
+      showToast('Menggunakan server default.');
     }
 
-    // ================= PWA MANIFEST, ICON GENERATOR & SERVICE WORKER =================
+    // ================= PWA ASSETS & INSTALL =================
     function setupPwaAssets() {
       const generateIconDataUrl = (size) => {
         const canvas = document.createElement('canvas');
@@ -1501,9 +1278,8 @@ function jsonOut(obj) {
       if (appleIconEl) appleIconEl.href = icon192;
 
       const manifestData = {
-        name: 'SiKinerja Pro ASN',
+        name: 'SiKinerja Pro',
         short_name: 'SiKinerja Pro',
-        description: 'Dokumentasi Bundle HAIs, Tindakan Keperawatan, CPPT & Drive Pribadi',
         start_url: window.location.href,
         scope: './',
         display: 'standalone',
@@ -1517,9 +1293,8 @@ function jsonOut(obj) {
       };
 
       const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-      const manifestUrl = URL.createObjectURL(blob);
       const manifestEl = document.getElementById('pwaManifest');
-      if (manifestEl) manifestEl.href = manifestUrl;
+      if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1536,8 +1311,7 @@ function jsonOut(obj) {
     }
 
     function isInAppBrowser() {
-      const ua = navigator.userAgent || '';
-      return /FBAN|FBAV|Instagram|WhatsApp|Line|MicroMessenger/i.test(ua);
+      return /FBAN|FBAV|Instagram|WhatsApp|Line|MicroMessenger/i.test(navigator.userAgent || '');
     }
 
     function updateInstallButtonsVisibility() {
@@ -1563,12 +1337,11 @@ function jsonOut(obj) {
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       updateInstallButtonsVisibility();
-      showToast('🎉 SiKinerja Pro berhasil dipasang di layar utama!');
+      showToast('Aplikasi dipasang!');
     });
 
     async function triggerPwaInstall() {
       playFeedback();
-
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
@@ -1584,22 +1357,16 @@ function jsonOut(obj) {
       const iosSteps = document.getElementById('iosStepsContainer');
       const androidSteps = document.getElementById('androidFallbackSteps');
 
-      if (isInAppBrowser()) {
-        inAppAlert.classList.remove('hidden');
-      } else {
-        inAppAlert.classList.add('hidden');
-      }
+      inAppAlert.classList.toggle('hidden', !isInAppBrowser());
 
       if (isAppleMobile()) {
         document.getElementById('installGuideEmoji').innerText = '🍎';
-        document.getElementById('installGuideTitle').innerText = 'Pasang di Layar Utama iPhone / iPad';
-        document.getElementById('installGuideSub').innerText = 'Apple membatasi instalasi otomatis; ikuti 3 langkah di Safari ini:';
+        document.getElementById('installGuideTitle').innerText = 'Pasang di iPhone / iPad';
         iosSteps.classList.remove('hidden');
         androidSteps.classList.add('hidden');
       } else {
         document.getElementById('installGuideEmoji').innerText = '📲';
-        document.getElementById('installGuideTitle').innerText = 'Pasang Aplikasi di HP Android';
-        document.getElementById('installGuideSub').innerText = 'Ikuti 3 langkah cepat berikut di browser Chrome:';
+        document.getElementById('installGuideTitle').innerText = 'Pasang di Android';
         iosSteps.classList.add('hidden');
         androidSteps.classList.remove('hidden');
       }
@@ -1609,7 +1376,7 @@ function jsonOut(obj) {
 
     // ================= FEEDBACK & TOAST =================
     function playFeedback() {
-      if (navigator.vibrate) navigator.vibrate(25);
+      if (navigator.vibrate) navigator.vibrate(20);
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -1630,10 +1397,10 @@ function jsonOut(obj) {
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // ================= INDEXEDDB OFFLINE QUEUE ENGINE =================
+    // ================= OFFLINE QUEUE (INDEXEDDB) =================
     function openOfflineDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open('SiKinerjaProOfflineDB', 1);
@@ -1681,8 +1448,7 @@ function jsonOut(obj) {
     async function updateOfflineBadgeUI() {
       if (!currentUser) return;
       const all = await getAllOfflineQueue();
-      const userQueue = all.filter(item => item.username === currentUser.username);
-      const count = userQueue.length;
+      const count = all.filter(item => item.username === currentUser.username).length;
 
       const banner = document.getElementById('offlineQueueBanner');
       const navBadge = document.getElementById('navOfflineBadge');
@@ -1706,10 +1472,7 @@ function jsonOut(obj) {
 
       isSyncingQueue = true;
       const btn = document.getElementById('btnManualSyncQueue');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'Mengirim...';
-      }
+      if (btn) { btn.disabled = true; btn.innerText = 'Mengirim...'; }
 
       let successCount = 0;
       for (const item of userQueue) {
@@ -1733,22 +1496,16 @@ function jsonOut(obj) {
             localStorage.setItem(`sikinerja_links_${currentUser.username}`, JSON.stringify(cachedLinks));
             successCount++;
           }
-        } catch (e) {
-          break;
-        }
+        } catch (e) { break; }
       }
 
       isSyncingQueue = false;
-      if (btn) {
-        btn.disabled = false;
-        btn.innerText = 'Kirim Sekarang';
-      }
+      if (btn) { btn.disabled = false; btn.innerText = 'Kirim'; }
 
       await updateOfflineBadgeUI();
       if (successCount > 0) {
         renderDashboardLinks();
-        renderSplitLinks();
-        showToast(`✅ ${successCount} foto offline berhasil terunggah & link siap disalin!`);
+        showToast(`✅ ${successCount} foto terkirim!`);
       }
     }
 
@@ -1768,10 +1525,10 @@ function jsonOut(obj) {
     window.addEventListener('online', updateNetworkUI);
     window.addEventListener('offline', updateNetworkUI);
 
-    // ================= BACKEND API CALLS =================
+    // ================= API CALLS =================
     async function callAuthBackend(payload) {
       const url = getAuthGasUrl();
-      if (!url) throw new Error('URL Server Utama belum diatur!');
+      if (!url) throw new Error('URL Server belum diatur!');
       const res = await fetch(url, {
         method: 'POST',
         redirect: 'follow',
@@ -1783,7 +1540,7 @@ function jsonOut(obj) {
 
     async function callStorageBackend(payload, customUrl = null) {
       const url = customUrl || getStorageGasUrl();
-      if (!url) throw new Error('URL Google Apps Script belum diatur!');
+      if (!url) throw new Error('URL Script belum diatur!');
       const res = await fetch(url, {
         method: 'POST',
         redirect: 'follow',
@@ -1807,7 +1564,6 @@ function jsonOut(obj) {
 
       updateGasBadge();
       updateNetworkUI();
-      initSplitResizer();
 
       const savedUser = localStorage.getItem('sikinerja_user_session');
       if (savedUser) {
@@ -1821,14 +1577,14 @@ function jsonOut(obj) {
       const badge = document.getElementById('serverBadgeText');
       if (getAuthGasUrl()) {
         badge.style.color = 'var(--emerald-primary)';
-        badge.innerText = '● Server Utama Terhubung';
+        badge.innerText = '● Server Aktif';
       } else {
         badge.style.color = 'var(--warning)';
-        badge.innerText = '● URL Server Belum Diisi';
+        badge.innerText = '● Server Kosong';
       }
     }
 
-    // ================= LOGIN & REGISTER =================
+    // ================= AUTH =================
     function switchAuthTab(tab) {
       playFeedback();
       const loginForm = document.getElementById('loginForm');
@@ -1855,7 +1611,7 @@ function jsonOut(obj) {
       e.preventDefault();
       const btn = document.getElementById('btnRegSubmit');
       btn.disabled = true;
-      btn.innerText = 'Mendaftarkan Akun...';
+      btn.innerText = 'Mendaftar...';
 
       try {
         const res = await callAuthBackend({
@@ -1871,13 +1627,12 @@ function jsonOut(obj) {
 
         currentUser = res.user;
         localStorage.setItem('sikinerja_user_session', JSON.stringify(currentUser));
-        showToast('Pendaftaran berhasil! Menunggu ACC Admin.');
         routeAfterAuth();
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Daftar Akun Baru';
+        btn.innerText = 'Daftar Akun';
       }
     }
 
@@ -1885,7 +1640,7 @@ function jsonOut(obj) {
       e.preventDefault();
       const btn = document.getElementById('btnLoginSubmit');
       btn.disabled = true;
-      btn.innerText = 'Memeriksa akun...';
+      btn.innerText = 'Memeriksa...';
 
       try {
         const res = await callAuthBackend({
@@ -1898,13 +1653,12 @@ function jsonOut(obj) {
 
         currentUser = res.user;
         localStorage.setItem('sikinerja_user_session', JSON.stringify(currentUser));
-        showToast('Selamat datang, ' + currentUser.name);
         routeAfterAuth();
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Masuk ke Aplikasi';
+        btn.innerText = 'Masuk';
       }
     }
 
@@ -1918,16 +1672,14 @@ function jsonOut(obj) {
         if (res.status === 'success') {
           currentUser = res.user;
           localStorage.setItem('sikinerja_user_session', JSON.stringify(currentUser));
-          if (currentUser.status !== 'approved') {
-            showToast('Status masih menunggu ACC Admin.');
-          }
+          if (currentUser.status !== 'approved') showToast('Masih menunggu ACC Admin.');
           routeAfterAuth();
         }
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Cek Status ACC Sekarang';
+        btn.innerText = 'Cek Status ACC';
       }
     }
 
@@ -1947,7 +1699,7 @@ function jsonOut(obj) {
       document.getElementById('bottomNav').classList.remove('hidden');
 
       document.getElementById('headerUserName').innerText = currentUser.name;
-      document.getElementById('headerUserUnit').innerText = `${currentUser.unit} • NIP. ${currentUser.nip}`;
+      document.getElementById('headerUserUnit').innerText = `${currentUser.unit} • ${currentUser.nip}`;
 
       const navAdmin = document.getElementById('navAdminItem');
       if (currentUser.role === 'admin' || currentUser.username === 'ahmadfd') {
@@ -1968,7 +1720,6 @@ function jsonOut(obj) {
 
     function logout() {
       playFeedback();
-      exitSplitMode();
       localStorage.removeItem('sikinerja_user_session');
       currentUser = null;
       document.getElementById('mainAppView').classList.add('hidden');
@@ -1978,7 +1729,7 @@ function jsonOut(obj) {
       updateInstallButtonsVisibility();
     }
 
-    // ================= DASHBOARD KHUSUS ADMIN =================
+    // ================= ADMIN ACC =================
     async function fetchAdminUsers() {
       try {
         const res = await callAuthBackend({ action: 'getUsers' });
@@ -2005,24 +1756,24 @@ function jsonOut(obj) {
           const isPending = u.status === 'pending';
           const isMainAdmin = u.username === 'ahmadfd';
           return `
-            <div class="link-card" style="border-color: ${isPending ? 'rgba(245, 158, 11, 0.55)' : 'rgba(16, 185, 129, 0.25)'};">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div class="link-card" style="border-color: ${isPending ? 'rgba(245, 158, 11, 0.5)' : 'rgba(16, 185, 129, 0.25)'};">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div style="min-width:0;">
-                  <div style="font-size:13px; font-weight:700; color:#fff;">${escapeHtml(u.name)}</div>
-                  <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(u.unit)} • NIP. ${escapeHtml(u.nip)}</div>
-                  <div style="font-size:10.5px; margin-top:5px; color:${isPending ? 'var(--warning)' : 'var(--emerald-primary)'}; font-weight:700;">
-                    ${isPending ? '💳 MENUNGGU BAYAR / ACC' : '✅ LUNAS & AKTIF'}
+                  <div style="font-size:12.5px; font-weight:700; color:#fff;">${escapeHtml(u.name)}</div>
+                  <div style="font-size:10.5px; color:var(--text-muted);">${escapeHtml(u.unit)} • ${escapeHtml(u.nip)}</div>
+                  <div style="font-size:10px; margin-top:3px; color:${isPending ? 'var(--warning)' : 'var(--emerald-primary)'}; font-weight:700;">
+                    ${isPending ? 'PENDING' : 'AKTIF'}
                   </div>
                 </div>
                 ${!isMainAdmin ? `
-                  <div style="display:flex; flex-direction:column; gap:5px; flex-shrink:0;">
+                  <div style="display:flex; gap:5px; flex-shrink:0;">
                     ${isPending
-                      ? `<button class="btn btn-emerald btn-sm" onclick="changeUserStatus('${escapeHtml(u.username)}', 'approved')">✅ ACC (Lunas)</button>`
-                      : `<button class="btn btn-outline btn-sm" onclick="changeUserStatus('${escapeHtml(u.username)}', 'pending')">⏸ Tangguhkan</button>`
+                      ? `<button class="btn btn-emerald btn-sm" onclick="changeUserStatus('${escapeHtml(u.username)}', 'approved')">ACC</button>`
+                      : `<button class="btn btn-outline btn-sm" onclick="changeUserStatus('${escapeHtml(u.username)}', 'pending')">Tunda</button>`
                     }
-                    <button class="btn btn-danger btn-sm" data-user="${escapeHtml(u.username)}" data-name="${escapeHtml(u.name)}" onclick="deleteUserFromBtn(this)">Hapus</button>
+                    <button class="btn btn-danger btn-sm" data-user="${escapeHtml(u.username)}" data-name="${escapeHtml(u.name)}" onclick="deleteUserFromBtn(this)">✕</button>
                   </div>
-                ` : `<span style="font-size:10px; color:var(--gold-light); font-weight:700;">ADMIN UTAMA</span>`}
+                ` : `<span style="font-size:10px; color:var(--gold-light); font-weight:700;">ADMIN</span>`}
               </div>
             </div>
           `;
@@ -2031,7 +1782,6 @@ function jsonOut(obj) {
     }
 
     async function changeUserStatus(targetUsername, newStatus) {
-      showToast('Memperbarui status akun...');
       try {
         const res = await callAuthBackend({
           action: 'updateUserStatus',
@@ -2039,40 +1789,34 @@ function jsonOut(obj) {
           newStatus: newStatus
         });
         if (res.status === 'success') {
-          showToast(newStatus === 'approved' ? '✅ Akun di-ACC & aktif digunakan!' : 'Akun ditangguhkan.');
+          showToast(newStatus === 'approved' ? 'Akun di-ACC!' : 'Akun ditunda.');
           fetchAdminUsers();
         }
-      } catch (err) {
-        showToast('❌ ' + err.message);
-      }
+      } catch (err) { showToast('❌ ' + err.message); }
     }
 
     async function deleteUserFromBtn(btn) {
       const targetUsername = btn.getAttribute('data-user');
       const fullName = btn.getAttribute('data-name');
-      if (!confirm(`Hapus akun ${fullName} dari daftar pengguna?`)) return;
+      if (!confirm(`Hapus ${fullName}?`)) return;
       try {
         const res = await callAuthBackend({ action: 'deleteUser', targetUsername: targetUsername });
         if (res.status === 'success') {
-          showToast('Akun dihapus.');
+          showToast('Dihapus.');
           fetchAdminUsers();
         }
-      } catch (err) {
-        showToast('❌ ' + err.message);
-      }
+      } catch (err) { showToast('❌ ' + err.message); }
     }
 
-    // ================= KAMERA, KOLOM REKOMENDASI BUNDLE HAIs & TINDAKAN/CPPT =================
+    // ================= KAMERA & INPUT =================
     function setRekomendasiPreset(text) {
       playFeedback();
       document.getElementById('bundleRekomendasiInput').value = text;
-      showToast('Rekomendasi dipilih: ' + text);
     }
 
     function setTindakanPreset(text) {
       playFeedback();
       document.getElementById('evNote').value = text;
-      showToast('Tindakan dipilih: ' + text);
     }
 
     function onRencanaAksiChange() {
@@ -2180,7 +1924,6 @@ function jsonOut(obj) {
           preview.src = dataUrl;
           preview.style.display = 'block';
           document.getElementById('cameraPlaceholder').style.display = 'none';
-          showToast('Foto siap disimpan');
         };
         img.src = event.target.result;
       };
@@ -2198,20 +1941,20 @@ function jsonOut(obj) {
     async function handleSaveOrUploadEvidence(e) {
       e.preventDefault();
       if (!compressedBase64) {
-        showToast('Silakan potret foto tindakan terlebih dahulu!');
+        showToast('Potret foto terlebih dahulu!');
         return;
       }
 
       const rencanaAksi = getSelectedRencanaAksi();
       const titleNote = getEvidenceTitleNote();
       if (!titleNote) {
-        showToast('Isi kolom Rekomendasi / Nama Tindakan terlebih dahulu!');
+        showToast('Isi rekomendasi / tindakan!');
         return;
       }
 
       const btn = document.getElementById('btnUploadSubmit');
       btn.disabled = true;
-      btn.innerHTML = `<div class="spinner"></div><span>Memproses Foto...</span>`;
+      btn.innerHTML = `<div class="spinner"></div><span>Mengunggah...</span>`;
 
       const evDate = document.getElementById('evDate').value;
       const evTime = document.getElementById('evTime').value;
@@ -2243,16 +1986,13 @@ function jsonOut(obj) {
         resetCameraForm();
         await updateOfflineBadgeUI();
         btn.disabled = false;
-        btn.innerHTML = `<span>🚀 Simpan & Generate Link Drive</span>`;
-        showToast('📥 Tersimpan Offline! Link otomatis dibuat saat internet aktif.');
+        btn.innerHTML = `<span>🚀 Simpan & Buat Link</span>`;
+        showToast('📥 Disimpan offline.');
         return;
       }
 
       try {
-        const isPersonal = Boolean(getPersonalGasUrl());
-        btn.innerHTML = `<div class="spinner"></div><span>${isPersonal ? 'Mengunggah ke Drive Pribadi...' : 'Mengunggah ke Google Drive...'}</span>`;
         const res = await callStorageBackend({ action: 'upload', ...payloadItem });
-
         if (res.status !== 'success') throw new Error(res.message);
 
         cachedLinks.unshift(res.record);
@@ -2260,9 +2000,7 @@ function jsonOut(obj) {
         resetCameraForm();
 
         const isBundle = res.record.rencanaAksi === 'Melakukan bundle HAIs';
-        document.getElementById('modalTitleLabel').innerText = isBundle
-          ? '1. Rekomendasi Bundle HAIs (Judul di Atas Link):'
-          : '1. Nama Tindakan / CPPT (Judul di Atas Link):';
+        document.getElementById('modalTitleLabel').innerText = isBundle ? 'Rekomendasi Bundle HAIs:' : 'Nama Tindakan / CPPT:';
         document.getElementById('modalTindakanName').innerText = res.record.note;
         document.getElementById('modalFileUrl').innerText = res.record.fileUrl;
         document.getElementById('modalFolderUrl').innerText = res.record.folderUrl;
@@ -2272,25 +2010,24 @@ function jsonOut(obj) {
         await addToOfflineQueue(payloadItem);
         resetCameraForm();
         await updateOfflineBadgeUI();
-        showToast('⚠️ Sinyal terputus: Foto diamankan di Antrean Offline.');
+        showToast('⚠️ Disimpan ke antrean offline.');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>🚀 Simpan & Generate Link Drive</span>`;
+        btn.innerHTML = `<span>🚀 Simpan & Buat Link</span>`;
       }
     }
 
-    // ================= DASHBOARD LINK (JUDUL / REKOMENDASI DI ATAS LINK) =================
+    // ================= DAFTAR LINK =================
     async function syncLinksFromCloud(silent = false) {
       if (!currentUser || !navigator.onLine) return;
-      if (!silent) showToast('Menyinkronkan data dari Google Drive...');
+      if (!silent) showToast('Menyinkronkan...');
       try {
         const res = await callStorageBackend({ action: 'getLinks', username: currentUser.username });
         if (res.status === 'success') {
           cachedLinks = res.records || [];
           localStorage.setItem(`sikinerja_links_${currentUser.username}`, JSON.stringify(cachedLinks));
           renderDashboardLinks();
-          renderSplitLinks();
-          if (!silent) showToast('✅ Daftar rekomendasi, tindakan & link diperbarui!');
+          if (!silent) showToast('✅ Diperbarui!');
         }
       } catch (err) {}
     }
@@ -2302,7 +2039,6 @@ function jsonOut(obj) {
       document.getElementById('pill3Days').classList.toggle('active', mode === '3DAYS');
       document.getElementById('pillAllMonth').classList.toggle('active', mode === 'MONTH');
       renderDashboardLinks();
-      renderSplitLinks();
     }
 
     function selectDateChip(dateStr) {
@@ -2312,7 +2048,6 @@ function jsonOut(obj) {
       document.getElementById('pill3Days').classList.remove('active');
       document.getElementById('pillAllMonth').classList.remove('active');
       renderDashboardLinks();
-      renderSplitLinks();
     }
 
     function buildDateStripHTML(monthVal) {
@@ -2329,8 +2064,7 @@ function jsonOut(obj) {
 
         stripHtml += `
           <div class="date-chip ${hasData ? 'has-data' : ''} ${isActive ? 'active' : ''}" onclick="selectDateChip('${fullDate}')">
-            <span class="lbl">Tgl</span>
-            <span class="num">${d}</span>
+            ${d}
           </div>
         `;
       }
@@ -2369,7 +2103,6 @@ function jsonOut(obj) {
       const folderBanner = document.getElementById('masterFolderBanner');
       if (aksiFilter !== 'ALL' && filtered.length > 0 && filtered[0].folderUrl) {
         currentMasterFolderUrl = filtered[0].folderUrl;
-        document.getElementById('masterFolderUrlText').innerText = currentMasterFolderUrl;
         folderBanner.classList.remove('hidden');
       } else {
         folderBanner.classList.add('hidden');
@@ -2378,8 +2111,8 @@ function jsonOut(obj) {
       const container = document.getElementById('linksListContainer');
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="glass" style="padding: 24px 14px; border-radius: 14px; text-align: center; color: var(--text-muted); font-size: 12px;">
-            Belum ada dokumentasi rekomendasi / tindakan pada filter ini.
+          <div class="glass" style="padding: 20px 14px; border-radius: 13px; text-align: center; color: var(--text-muted); font-size: 12px;">
+            Belum ada data.
           </div>
         `;
         return;
@@ -2387,34 +2120,27 @@ function jsonOut(obj) {
 
       container.innerHTML = filtered.map(item => {
         const isBundle = item.rencanaAksi === 'Melakukan bundle HAIs';
-        const headerTag = isBundle ? '🛡️ Rekomendasi Bundle HAIs:' : '🩺 Tindakan / CPPT:';
-        const copyLabel = isBundle ? '📋 Salin Rekomendasi' : '📋 Salin Tindakan';
-        const toastSuccess = isBundle ? 'Rekomendasi Bundle HAIs disalin!' : 'Nama Tindakan/CPPT disalin!';
-
         return `
           <div class="link-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-              <span style="font-size:10px; font-weight:700; color:var(--gold-light); background:rgba(212,175,55,0.16); padding:3px 8px; border-radius:6px;">${escapeHtml(item.rencanaAksi)}</span>
-              <span style="font-size:10.5px; color:var(--emerald-primary); font-weight:600; white-space:nowrap;">📅 ${escapeHtml(item.date)} • ${escapeHtml(item.time)}</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span style="font-size:10px; font-weight:700; color:var(--gold-light); background:rgba(212,175,55,0.16); padding:2px 7px; border-radius:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.rencanaAksi)}</span>
+              <span style="font-size:10px; color:var(--emerald-primary); font-weight:600; white-space:nowrap;">${escapeHtml(item.date)} • ${escapeHtml(item.time)}</span>
             </div>
 
             <div class="tindakan-header-box ${isBundle ? 'is-bundle' : ''}">
-              <div style="min-width:0;">
-                <div style="font-size:9.5px; color:${isBundle ? '#6ee7b7' : 'var(--text-muted)'}; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">${headerTag}</div>
-                <div class="tindakan-title-text">${escapeHtml(item.note)}</div>
-              </div>
-              <button type="button" class="btn ${isBundle ? 'btn-emerald' : 'btn-blue'} btn-sm" style="flex-shrink:0;" data-copy="${escapeHtml(item.note)}" onclick="copyFromBtn(this, '${toastSuccess}')">
-                ${copyLabel}
+              <div class="tindakan-title-text">${escapeHtml(item.note)}</div>
+              <button type="button" class="btn ${isBundle ? 'btn-emerald' : 'btn-blue'} btn-sm" style="flex-shrink:0;" data-copy="${escapeHtml(item.note)}" onclick="copyFromBtn(this, 'Judul disalin!')">
+                Salin
               </button>
             </div>
 
             <div class="url-box">${escapeHtml(item.fileUrl)}</div>
             <div class="card-actions">
-              <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-copy="${escapeHtml(item.fileUrl)}" onclick="copyFromBtn(this, 'Link Foto Eviden disalin!')">
-                🔗 Salin Link Foto
+              <button type="button" class="btn btn-gold btn-sm" style="width:100%;" data-copy="${escapeHtml(item.fileUrl)}" onclick="copyFromBtn(this, 'Link Foto disalin!')">
+                🔗 Link Foto
               </button>
               <button type="button" class="btn btn-outline btn-sm" style="width:100%;" data-copy="${escapeHtml(item.folderUrl || item.fileUrl)}" onclick="copyFromBtn(this, 'Link Folder disalin!')">
-                📁 Salin Folder
+                📁 Folder
               </button>
               <a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-outline btn-sm" style="text-decoration:none;">↗</a>
             </div>
@@ -2425,110 +2151,8 @@ function jsonOut(obj) {
 
     function copyMasterFolderUrl() {
       if (currentMasterFolderUrl) {
-        copyText(currentMasterFolderUrl, 'Link Folder Rencana Aksi disalin!');
+        copyText(currentMasterFolderUrl, 'Link Folder disalin!');
       }
-    }
-
-    // ================= MODE LAYAR BELAH (IFRAME + BANTUAN HP) =================
-    function enterSplitMode() {
-      playFeedback();
-      document.body.classList.add('split-mode-active');
-      document.getElementById('splitWorkspaceView').classList.remove('hidden');
-
-      const iframe = document.getElementById('myAsnIframe');
-      const targetUrl = document.getElementById('myAsnUrlSelector').value;
-      if (iframe.src === 'about:blank') {
-        iframe.src = targetUrl;
-      }
-      renderSplitLinks();
-    }
-
-    function exitSplitMode() {
-      playFeedback();
-      document.body.classList.remove('split-mode-active');
-      document.getElementById('splitWorkspaceView').classList.add('hidden');
-    }
-
-    function changeMyAsnUrl() {
-      const url = document.getElementById('myAsnUrlSelector').value;
-      document.getElementById('myAsnIframe').src = url;
-      document.getElementById('externalMyAsnBtn').href = url;
-      document.getElementById('bottomTabOpenLink').href = url;
-    }
-
-    function reloadMyAsnFrame() {
-      const iframe = document.getElementById('myAsnIframe');
-      iframe.src = iframe.src;
-    }
-
-    function togglePhoneSplitTip() {
-      playFeedback();
-      document.getElementById('phoneSplitTipBox').classList.toggle('hidden');
-    }
-
-    function setSplitRatio(topPercent) {
-      playFeedback();
-      document.getElementById('splitTopPane').style.height = topPercent + '%';
-    }
-
-    function initSplitResizer() {
-      const handle = document.getElementById('dragGripHandle');
-      const topPane = document.getElementById('splitTopPane');
-      let isDragging = false;
-
-      const onMove = (clientY) => {
-        if (!isDragging) return;
-        const pct = Math.min(72, Math.max(22, (clientY / window.innerHeight) * 100));
-        topPane.style.height = pct + '%';
-      };
-
-      handle.addEventListener('touchstart', () => { isDragging = true; }, { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches[0]) onMove(e.touches[0].clientY);
-      }, { passive: true });
-      window.addEventListener('touchend', () => { isDragging = false; });
-
-      handle.addEventListener('mousedown', () => { isDragging = true; });
-      window.addEventListener('mousemove', (e) => { if (isDragging) onMove(e.clientY); });
-      window.addEventListener('mouseup', () => { isDragging = false; });
-    }
-
-    function renderSplitLinks() {
-      const monthVal = document.getElementById('filterMonth').value;
-      document.getElementById('splitDateStrip').innerHTML = buildDateStripHTML(monthVal);
-
-      const records = getFilteredRecords();
-      const container = document.getElementById('splitLinksContainer');
-
-      if (records.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:11px; padding:12px;">Belum ada rekomendasi / tindakan pada tanggal terpilih.</div>`;
-        return;
-      }
-
-      container.innerHTML = records.map(item => {
-        const isBundle = item.rencanaAksi === 'Melakukan bundle HAIs';
-        return `
-          <div style="background:rgba(22,32,52,0.88); border:1px solid ${isBundle ? 'rgba(16,185,129,0.4)' : 'rgba(255,255,255,0.1)'}; border-radius:10px; padding:8px 10px; margin-bottom:7px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-              <div style="min-width:0;">
-                <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.note)}</div>
-                <div style="font-size:9.5px; color:${isBundle ? '#6ee7b7' : 'var(--gold-light)'};">${escapeHtml(item.rencanaAksi)} • ${escapeHtml(item.date)} (${escapeHtml(item.time)})</div>
-              </div>
-              <button type="button" class="btn ${isBundle ? 'btn-emerald' : 'btn-blue'} btn-sm" style="padding:5px 8px; flex-shrink:0;" data-copy="${escapeHtml(item.note)}" onclick="copyFromBtn(this, 'Judul / Rekomendasi disalin!')">
-                📋 Judul
-              </button>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <button type="button" class="btn btn-gold btn-sm" style="width:100%; padding:5px 8px;" data-copy="${escapeHtml(item.fileUrl)}" onclick="copyFromBtn(this, 'Link Foto disalin! Tempel di Eviden MyASN.')">
-                🔗 Salin Link Foto
-              </button>
-              <button type="button" class="btn btn-outline btn-sm" style="width:100%; padding:5px 8px;" data-copy="${escapeHtml(item.folderUrl || item.fileUrl)}" onclick="copyFromBtn(this, 'Link Folder disalin!')">
-                📁 Salin Folder
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
     // ================= NAVIGASI & UTILITAS =================
@@ -2553,7 +2177,7 @@ function jsonOut(obj) {
 
     function copyText(text, toastMsg) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast(toastMsg || 'Berhasil disalin!');
+        showToast(toastMsg || 'Disalin!');
       }).catch(() => {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2561,7 +2185,7 @@ function jsonOut(obj) {
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(toastMsg || 'Berhasil disalin!');
+        showToast(toastMsg || 'Disalin!');
       });
     }
 
@@ -2574,7 +2198,7 @@ function jsonOut(obj) {
       localStorage.setItem('sikinerja_gas_url', document.getElementById('gasUrlInput').value.trim());
       updateGasBadge();
       closeModal('gasUrlModal');
-      showToast('URL Server Utama disimpan!');
+      showToast('Tersimpan!');
     }
 
     function closeModal(id) {
