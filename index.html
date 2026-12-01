@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="SiKinerja Pro" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifest" rel="manifest" href="" />
-  <title>SiKinerja Pro | Dokumentasi Drive, Offline Sync & Split MyASN</title>
+  <title>SiKinerja Pro | Dokumentasi Drive, Offline Sync & Pendamping MyASN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -432,95 +432,41 @@
       gap: 8px;
     }
 
-    /* Dual-Screen Split Workspace */
+    /* Companion Split-Screen Mode (Tanpa Iframe Error) */
     #splitWorkspaceView {
       position: fixed;
       inset: 0;
       background: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.12), transparent 45%);
       z-index: 950;
       display: flex;
       flex-direction: column;
       height: 100vh;
       width: 100vw;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .split-top-pane {
-      height: 48%;
-      min-height: 150px;
-      max-height: 75%;
+    .split-header-bar {
+      padding: 10px 12px 8px 12px;
+      background: rgba(12, 19, 34, 0.94);
+      border-bottom: 1px solid var(--border-gold);
+      flex-shrink: 0;
+    }
+
+    .split-scroll-body {
+      flex: 1;
       overflow-y: auto;
       padding: 10px 12px;
-      background: #070c16;
     }
 
-    .split-divider {
-      height: 36px;
-      background: linear-gradient(90deg, #111827, #1e293b, #111827);
+    .split-launcher-footer {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(8, 13, 24, 0.99));
       border-top: 1px solid var(--border-gold);
-      border-bottom: 1px solid var(--border-gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
+      padding: 10px 12px;
       flex-shrink: 0;
-      user-select: none;
-      touch-action: none;
-    }
-
-    .drag-grip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-light);
-      cursor: ns-resize;
-      padding: 4px 8px;
-      background: rgba(212, 175, 55, 0.15);
-      border-radius: 8px;
-    }
-
-    .split-bottom-pane {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      background: #ffffff;
-      position: relative;
-      min-height: 150px;
-    }
-
-    .browser-bar {
-      background: #0f172a;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .browser-bar select {
-      padding: 5px 8px;
-      font-size: 11px;
-      height: 30px;
-    }
-
-    .myasn-iframe {
-      width: 100%;
-      flex: 1;
-      border: none;
-      background: #f8fafc;
-    }
-
-    .iframe-helper-strip {
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 10.5px;
-      padding: 6px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px solid rgba(255,255,255,0.1);
     }
 
     /* Floating Bottom Navigation */
@@ -784,7 +730,7 @@
           <span id="networkStatusPill" class="net-pill net-online">● Online</span>
         </div>
         <div style="margin-top: 5px; display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
-          <button type="button" onclick="enterSplitMode()" style="background:rgba(212,175,55,0.2); border:1px solid var(--border-gold); color:var(--gold-light); font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; cursor:pointer;">
+          <button type="button" onclick="enterSplitMode(true)" style="background:rgba(212,175,55,0.2); border:1px solid var(--border-gold); color:var(--gold-light); font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; cursor:pointer;">
             ◫ Layar Belah
           </button>
           <button type="button" onclick="logout()" style="background:none; border:none; color:var(--text-muted); font-size:10px; cursor:pointer; text-decoration:underline;">
@@ -922,7 +868,7 @@
         <div class="pill-row" style="margin-bottom: 8px;">
           <button type="button" id="pill3Days" class="pill active" onclick="selectQuickRange('3DAYS')">⚡ 3 Hari Terakhir</button>
           <button type="button" id="pillAllMonth" class="pill" onclick="selectQuickRange('MONTH')">📅 Semua Bulan Ini</button>
-          <button type="button" class="pill" style="color:#f3e5ab; border-color:var(--border-gold);" onclick="enterSplitMode()">◫ Buka Layar Belah MyASN</button>
+          <button type="button" class="pill" style="color:#f3e5ab; border-color:var(--border-gold);" onclick="enterSplitMode(true)">◫ Buka Layar Belah MyASN</button>
         </div>
 
         <div id="dateStripContainer" class="date-strip"></div>
@@ -983,40 +929,45 @@
     </section>
   </div>
 
-  <!-- ================= 4. WORKSPACE LAYAR BELAH (SPLIT-SCREEN ATAS-BAWAH) ================= -->
+  <!-- ================= 4. WORKSPACE PENDAMPING LAYAR BELAH (BEBAS ERROR IFRAME) ================= -->
   <div id="splitWorkspaceView" class="hidden">
-    <div id="splitTopPane" class="split-top-pane">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <span style="font-size:12px; font-weight:800; color:var(--gold-light);">🔗 Layar Atas: Salin Rekomendasi / Tindakan & Link</span>
-        <button type="button" class="btn btn-danger btn-sm" onclick="exitSplitMode()">✕ Tutup Layar Belah</button>
+    <div class="split-header-bar">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+        <span style="font-size:12px; font-weight:800; color:var(--gold-light);">◫ Papan Salin Cepat (Mode Layar Belah)</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-gold btn-sm" style="padding:5px 9px;" onclick="openMyAsnWindow()">🚀 Buka MyASN ↗</button>
+          <button type="button" class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="exitSplitMode()">✕ Tutup</button>
+        </div>
       </div>
 
       <div id="splitDateStrip" class="date-strip" style="padding-bottom:6px;"></div>
-      <div id="splitLinksContainer"></div>
+
+      <select id="splitAksiSelect" onchange="syncSplitFilter()" style="font-size: 11px; padding: 6px 9px;">
+        <option value="ALL">Semua Rencana Aksi</option>
+        <option value="Melakukan bundle HAIs">Melakukan bundle HAIs</option>
+        <option value="Melakukan tindakan keperawatan sesuai SPO">Melakukan tindakan keperawatan sesuai SPO</option>
+        <option value="Memberikan asuhan keperawatan">Memberikan asuhan keperawatan</option>
+        <option value="Melaksanakan pencegahan resiko jatuh">Melaksanakan pencegahan resiko jatuh</option>
+        <option value="Melaksanakan studi kasus">Melaksanakan studi kasus</option>
+        <option value="Melaksanakan ronde keperawatan">Melaksanakan ronde keperawatan</option>
+        <option value="Rapat rutin ruangan">Rapat rutin ruangan</option>
+      </select>
     </div>
 
-    <div id="splitDivider" class="split-divider">
-      <div class="drag-grip" id="dragGripHandle">⇕ Geser Batas</div>
-      <div style="display:flex; gap:5px;">
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:10px;" onclick="setSplitRatio(48)">50:50</button>
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:10px;" onclick="setSplitRatio(30)">Bawah Luas</button>
-        <a id="externalMyAsnBtn" href="https://kinerja.bkn.go.id" target="_blank" class="btn btn-gold btn-sm" style="padding:4px 8px; font-size:10px; text-decoration:none;">Tab Penuh ↗</a>
-      </div>
-    </div>
+    <div id="splitLinksContainer" class="split-scroll-body"></div>
 
-    <div class="split-bottom-pane">
-      <div class="browser-bar">
-        <span style="font-size:11px; color:var(--gold-light); font-weight:700; white-space:nowrap;">🌐 MyASN:</span>
-        <select id="myAsnUrlSelector" onchange="changeMyAsnUrl()">
+    <div class="split-launcher-footer">
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+        <select id="myAsnUrlSelector" style="padding:6px 8px; font-size:11px; height:32px;">
           <option value="https://kinerja.bkn.go.id">https://kinerja.bkn.go.id (E-Kinerja BKN)</option>
           <option value="https://asndigital.bkn.go.id">https://asndigital.bkn.go.id (ASN Digital SSO)</option>
         </select>
-        <button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;" onclick="reloadMyAsnFrame()">↻</button>
+        <button type="button" class="btn btn-emerald btn-sm" style="height:32px; white-space:nowrap; padding:0 12px;" onclick="openMyAsnWindow()">
+          Buka Jendela ↗
+        </button>
       </div>
-      <iframe id="myAsnIframe" class="myasn-iframe" src="about:blank" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
-      <div class="iframe-helper-strip">
-        <span>🔐 Login NIP + Password + OTP Google Authenticator di layar bawah.</span>
-        <a href="https://kinerja.bkn.go.id" target="_blank" style="color:#f3e5ab; font-weight:700; white-space:nowrap;">Buka Jendela ↗</a>
+      <div style="font-size:10px; color:var(--text-muted); line-height:1.4;">
+        💡 <strong>HP:</strong> Buka <em>Recent Apps</em> &gt; Ketuk ikon aplikasi &gt; <em>Layar Belah</em>. <strong>Laptop:</strong> Tekan <em>Win + Panah Kiri/Kanan</em> untuk menyandingkan dua jendela.
       </div>
     </div>
   </div>
@@ -1032,7 +983,7 @@
       <span style="font-size: 17px;">🔗</span>
       <span>Dashboard Link</span>
     </div>
-    <div class="nav-item" data-tab="split" onclick="enterSplitMode()">
+    <div class="nav-item" data-tab="split" onclick="enterSplitMode(true)">
       <span style="font-size: 17px;">◫</span>
       <span>Layar Belah</span>
     </div>
@@ -1081,7 +1032,7 @@
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
         <button class="btn btn-outline" onclick="closeModal('resultModal')">Tutup</button>
-        <button class="btn btn-gold" onclick="closeModal('resultModal'); enterSplitMode();">◫ Layar Belah</button>
+        <button class="btn btn-gold" onclick="closeModal('resultModal'); enterSplitMode(true);">◫ Layar Belah</button>
       </div>
     </div>
   </div>
@@ -1482,6 +1433,7 @@
       await updateOfflineBadgeUI();
       if (successCount > 0) {
         renderDashboardLinks();
+        renderSplitLinks();
         showToast(`✅ ${successCount} foto offline berhasil terunggah & link siap disalin!`);
       }
     }
@@ -1529,7 +1481,6 @@
 
       updateGasBadge();
       updateNetworkUI();
-      initSplitResizer();
 
       const savedUser = localStorage.getItem('sikinerja_user_session');
       if (savedUser) {
@@ -2010,6 +1961,7 @@
           cachedLinks = res.records || [];
           localStorage.setItem(`sikinerja_links_${currentUser.username}`, JSON.stringify(cachedLinks));
           renderDashboardLinks();
+          renderSplitLinks();
           if (!silent) showToast('✅ Daftar rekomendasi, tindakan & link diperbarui!');
         }
       } catch (err) {}
@@ -2022,6 +1974,7 @@
       document.getElementById('pill3Days').classList.toggle('active', mode === '3DAYS');
       document.getElementById('pillAllMonth').classList.toggle('active', mode === 'MONTH');
       renderDashboardLinks();
+      renderSplitLinks();
     }
 
     function selectDateChip(dateStr) {
@@ -2150,17 +2103,37 @@
       }
     }
 
-    // ================= MODE LAYAR BELAH =================
-    function enterSplitMode() {
+    // ================= MODE PENDAMPING LAYAR BELAH (BEBAS ERROR IFRAME) =================
+    function openMyAsnWindow() {
+      playFeedback();
+      const selector = document.getElementById('myAsnUrlSelector');
+      const url = selector ? selector.value : 'https://kinerja.bkn.go.id';
+
+      // Pada layar laptop/desktop, buka jendela pendamping di sisi kanan layar
+      if (window.innerWidth >= 768) {
+        const halfW = Math.floor(window.screen.availWidth / 2);
+        const fullH = window.screen.availHeight;
+        const leftPos = Math.floor(window.screen.availWidth / 2);
+        const features = `width=${halfW},height=${fullH},left=${leftPos},top=0,menubar=no,toolbar=yes,location=yes,resizable=yes,scrollbars=yes`;
+        const win = window.open(url, 'MyASN_EKinerja_Window', features);
+        if (win) win.focus();
+      } else {
+        // Pada HP Android / iPhone, buka tab/jendela browser normal agar login BKN lancar
+        const win = window.open(url, '_blank');
+        if (win) win.focus();
+      }
+    }
+
+    function enterSplitMode(autoLaunch = true) {
       playFeedback();
       document.body.classList.add('split-mode-active');
       document.getElementById('splitWorkspaceView').classList.remove('hidden');
-
-      const iframe = document.getElementById('myAsnIframe');
-      if (iframe.src === 'about:blank') {
-        iframe.src = document.getElementById('myAsnUrlSelector').value;
-      }
+      document.getElementById('splitAksiSelect').value = document.getElementById('filterAksiSelect').value;
       renderSplitLinks();
+
+      if (autoLaunch) {
+        openMyAsnWindow();
+      }
     }
 
     function exitSplitMode() {
@@ -2169,42 +2142,10 @@
       document.getElementById('splitWorkspaceView').classList.add('hidden');
     }
 
-    function changeMyAsnUrl() {
-      const url = document.getElementById('myAsnUrlSelector').value;
-      document.getElementById('myAsnIframe').src = url;
-      document.getElementById('externalMyAsnBtn').href = url;
-    }
-
-    function reloadMyAsnFrame() {
-      const iframe = document.getElementById('myAsnIframe');
-      iframe.src = iframe.src;
-    }
-
-    function setSplitRatio(topPercent) {
-      playFeedback();
-      document.getElementById('splitTopPane').style.height = topPercent + '%';
-    }
-
-    function initSplitResizer() {
-      const handle = document.getElementById('dragGripHandle');
-      const topPane = document.getElementById('splitTopPane');
-      let isDragging = false;
-
-      const onMove = (clientY) => {
-        if (!isDragging) return;
-        const pct = Math.min(72, Math.max(22, (clientY / window.innerHeight) * 100));
-        topPane.style.height = pct + '%';
-      };
-
-      handle.addEventListener('touchstart', () => { isDragging = true; }, { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches[0]) onMove(e.touches[0].clientY);
-      }, { passive: true });
-      window.addEventListener('touchend', () => { isDragging = false; });
-
-      handle.addEventListener('mousedown', () => { isDragging = true; });
-      window.addEventListener('mousemove', (e) => { if (isDragging) onMove(e.clientY); });
-      window.addEventListener('mouseup', () => { isDragging = false; });
+    function syncSplitFilter() {
+      document.getElementById('filterAksiSelect').value = document.getElementById('splitAksiSelect').value;
+      renderDashboardLinks();
+      renderSplitLinks();
     }
 
     function renderSplitLinks() {
@@ -2215,28 +2156,28 @@
       const container = document.getElementById('splitLinksContainer');
 
       if (records.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:11px; padding:12px;">Belum ada rekomendasi / tindakan pada tanggal terpilih.</div>`;
+        container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:11.5px; padding:24px 12px;">Belum ada rekomendasi / tindakan pada tanggal atau filter terpilih.</div>`;
         return;
       }
 
       container.innerHTML = records.map(item => {
         const isBundle = item.rencanaAksi === 'Melakukan bundle HAIs';
         return `
-          <div style="background:rgba(22,32,52,0.88); border:1px solid ${isBundle ? 'rgba(16,185,129,0.4)' : 'rgba(255,255,255,0.1)'}; border-radius:10px; padding:8px 10px; margin-bottom:7px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+          <div style="background:rgba(22,32,52,0.88); border:1px solid ${isBundle ? 'rgba(16,185,129,0.45)' : 'rgba(255,255,255,0.1)'}; border-radius:11px; padding:9px 10px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
               <div style="min-width:0;">
-                <div style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.note)}</div>
-                <div style="font-size:9.5px; color:${isBundle ? '#6ee7b7' : 'var(--gold-light)'};">${escapeHtml(item.rencanaAksi)} • ${escapeHtml(item.date)} (${escapeHtml(item.time)})</div>
+                <div style="font-size:12.5px; font-weight:700; color:#fff; line-height:1.35;">${escapeHtml(item.note)}</div>
+                <div style="font-size:10px; color:${isBundle ? '#6ee7b7' : 'var(--gold-light)'}; margin-top:2px;">${escapeHtml(item.rencanaAksi)} • ${escapeHtml(item.date)} (${escapeHtml(item.time)})</div>
               </div>
-              <button type="button" class="btn ${isBundle ? 'btn-emerald' : 'btn-blue'} btn-sm" style="padding:5px 8px; flex-shrink:0;" data-copy="${escapeHtml(item.note)}" onclick="copyFromBtn(this, 'Judul / Rekomendasi disalin!')">
+              <button type="button" class="btn ${isBundle ? 'btn-emerald' : 'btn-blue'} btn-sm" style="padding:6px 9px; flex-shrink:0;" data-copy="${escapeHtml(item.note)}" onclick="copyFromBtn(this, 'Judul / Rekomendasi disalin!')">
                 📋 Judul
               </button>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <button type="button" class="btn btn-gold btn-sm" style="width:100%; padding:5px 8px;" data-copy="${escapeHtml(item.fileUrl)}" onclick="copyFromBtn(this, 'Link Foto disalin! Tempel di Eviden MyASN.')">
+              <button type="button" class="btn btn-gold btn-sm" style="width:100%; padding:6px 8px;" data-copy="${escapeHtml(item.fileUrl)}" onclick="copyFromBtn(this, 'Link Foto disalin! Tempel di Eviden MyASN.')">
                 🔗 Salin Link Foto
               </button>
-              <button type="button" class="btn btn-outline btn-sm" style="width:100%; padding:5px 8px;" data-copy="${escapeHtml(item.folderUrl || item.fileUrl)}" onclick="copyFromBtn(this, 'Link Folder disalin!')">
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%; padding:6px 8px;" data-copy="${escapeHtml(item.folderUrl || item.fileUrl)}" onclick="copyFromBtn(this, 'Link Folder disalin!')">
                 📁 Salin Folder
               </button>
             </div>
