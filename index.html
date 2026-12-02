@@ -76,7 +76,6 @@
       padding: 8px 12px;
     }
 
-    /* Compact Single-Row Header */
     .app-header {
       display: flex;
       justify-content: space-between;
@@ -473,11 +472,11 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      background: rgba(9, 14, 26, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 9px 11px;
+      background: rgba(9, 14, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 10px 11px;
       border-radius: 11px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .ios-step-num {
@@ -495,6 +494,35 @@
       margin-top: 1px;
     }
 
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
     .ios-glyph {
       display: inline-block;
       background: rgba(59, 130, 246, 0.22);
@@ -509,21 +537,21 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.85);
+      background: rgba(3, 7, 18, 0.86);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 1200;
     }
 
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       border-radius: var(--radius-lg);
       padding: 16px;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
     }
 
@@ -541,15 +569,15 @@
 
     .code-snippet-box {
       background: #04070e;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 8px;
-      padding: 7px;
+      padding: 8px;
       font-family: monospace;
       font-size: 10px;
       color: #a7f3d0;
-      height: 84px;
+      height: 92px;
       resize: none;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .toast {
@@ -605,7 +633,7 @@
 
   <div id="toast" class="toast">Siap</div>
 
-  <!-- ================= 1. HALAMAN LOGIN & PENDAFTARAN (CLEAN) ================= -->
+  <!-- ================= 1. HALAMAN LOGIN & PENDAFTARAN ================= -->
   <div id="authView" class="container" style="padding-top: 28px;">
     <div class="glass-gold" style="padding: 22px 18px; border-radius: 20px;">
       <div style="text-align: center; margin-bottom: 18px;">
@@ -673,7 +701,6 @@
 
   <!-- ================= 3. APLIKASI UTAMA ================= -->
   <div id="mainAppView" class="container hidden">
-    <!-- Header Ringkas 1 Baris -->
     <header class="app-header glass">
       <div class="brand">
         <div class="brand-icon">SK</div>
@@ -700,7 +727,7 @@
     <section id="tabCapture" class="tab-content">
       <div class="glass-gold" style="padding: 13px; border-radius: var(--radius-lg);">
         <form id="captureForm" onsubmit="handleSaveOrUploadEvidence(event)">
-          <!-- Rencana Aksi (Bisa Tambah, Edit, Hapus untuk Lintas Profesi) -->
+          <!-- Rencana Aksi -->
           <div class="form-group">
             <div class="label-row">
               <label>Rencana Aksi</label>
@@ -709,7 +736,7 @@
             <select id="rencanaAksiSelect" required onchange="onRencanaAksiChange()"></select>
           </div>
 
-          <!-- Judul Kegiatan / Rekomendasi / Tindakan + Template Cepat Editable -->
+          <!-- Judul Kegiatan / Rekomendasi / Tindakan -->
           <div class="form-group">
             <div class="label-row">
               <label id="titleInputLabel">Judul / Rekomendasi / Tindakan</label>
@@ -717,11 +744,10 @@
             </div>
             <input type="text" id="evNote" placeholder="Ketik judul kegiatan atau pilih template..." required />
 
-            <!-- Baris Tambah Template Baru (Muncul saat mode Edit Template aktif) -->
             <div id="addPresetRow" class="hidden" style="display:flex; gap:6px; margin-top:6px;">
               <input type="text" id="newPresetInput" style="padding:6px 9px; font-size:11.5px;" placeholder="Tambah template baru..." />
               <button type="button" class="btn btn-emerald btn-sm" onclick="addNewPresetChip()">+ Tambah</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="clearAllPresets()" title="Hapus semua template">Kosongkan</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearAllPresets()">Kosongkan</button>
             </div>
 
             <div id="presetChipsContainer" class="pill-row" style="margin-top: 6px;"></div>
@@ -853,7 +879,7 @@
     </div>
   </nav>
 
-  <!-- MODAL: KELOLA RENCANA AKSI (TAMBAH, EDIT/GANTI, HAPUS) -->
+  <!-- MODAL: KELOLA RENCANA AKSI -->
   <div id="manageAksiModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -875,60 +901,98 @@
     </div>
   </div>
 
-  <!-- MODAL: SETUP GOOGLE DRIVE PRIBADI & INSTALASI -->
+  <!-- MODAL: SETUP GOOGLE DRIVE PRIBADI (PANDUAN LENGKAP & JELAS) -->
   <div id="privateDriveModal" class="modal-backdrop">
     <div class="modal-box glass-gold">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="font-size:14.5px; color:var(--gold-light);">🔒 Drive Pribadi & Pengaturan</h3>
+        <h3 style="font-size:14.5px; color:var(--gold-light);">🔒 Database Google Drive Pribadi</h3>
         <button type="button" onclick="closeModal('privateDriveModal')" style="background:none; border:none; color:var(--text-muted); font-size:16px; cursor:pointer;">✕</button>
       </div>
 
-      <div id="driveStatusInfo" style="font-size:11px; color:var(--gold-light); background:rgba(255,255,255,0.05); padding:7px 10px; border-radius:8px; margin-bottom:9px; font-weight:600;">
-        Status: Menggunakan penyimpanan default
+      <div id="driveStatusInfo" style="font-size:11px; color:var(--gold-light); background:rgba(255,255,255,0.06); padding:8px 10px; border-radius:9px; margin-bottom:10px; font-weight:600; line-height:1.4;">
+        Status: Menggunakan penyimpanan server default
       </div>
 
+      <!-- LANGKAH 1 -->
       <div class="ios-step">
         <div class="ios-step-num">1</div>
-        <div style="font-size:11.5px; line-height:1.4; width:100%;">
-          Buka Google Apps Script, login, lalu buat <strong>+ Proyek Baru</strong>.
-          <div style="margin-top:5px;">
-            <a href="https://script.google.com/home/start" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">Buka Apps Script ↗</a>
+        <div style="width:100%;">
+          <div class="step-title">Buat Project & Beri Judul</div>
+          <div class="step-desc">
+            Buka Google Apps Script (login akun Google Anda), klik <strong>+ Project baru</strong>. Klik tulisan <em>"Project tak berjudul"</em> di kiri atas, lalu ganti judulnya menjadi:<br>
+            <button type="button" class="copy-chip" onclick="copyText('SiKinerja Pro Drive', 'Judul project disalin!')">📋 SiKinerja Pro Drive</button> → klik <strong>Ganti nama</strong>.
+          </div>
+          <div style="margin-top:6px;">
+            <a href="https://script.google.com/home/start" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none;">Buka Google Apps Script ↗</a>
           </div>
         </div>
       </div>
 
+      <!-- LANGKAH 2 -->
       <div class="ios-step">
         <div class="ios-step-num">2</div>
-        <div style="font-size:11.5px; line-height:1.4; width:100%;">
-          Hapus isi editor bawaan, lalu tempel kode ini:
+        <div style="width:100%;">
+          <div class="step-title">Tempel Kode & Wajib Simpan (💾)</div>
+          <div class="step-desc">
+            Blok & hapus semua kode bawaan di editor (<code>function myFunction()...</code>), salin kode di bawah, lalu tempel ke editor. Setelah itu klik <strong>ikon Simpan / Disket (💾)</strong> di atas sampai tulisan <em>"Perubahan belum disimpan"</em> hilang.
+          </div>
           <textarea id="personalScriptCodeBox" class="code-snippet-box" readonly></textarea>
-          <button type="button" class="btn btn-emerald btn-sm" style="margin-top:5px; width:100%;" onclick="copyPersonalScriptCode()">
-            📋 Salin Kode Script
+          <button type="button" class="btn btn-emerald btn-sm" style="margin-top:6px; width:100%;" onclick="copyPersonalScriptCode()">
+            📋 Salin Kode Script Drive
           </button>
         </div>
       </div>
 
+      <!-- LANGKAH 3 -->
       <div class="ios-step">
         <div class="ios-step-num">3</div>
-        <div style="font-size:11.5px; line-height:1.4;">
-          Klik <strong>Terapkan (Deploy)</strong> → <strong>Deployment Baru</strong> → <strong>Aplikasi Web</strong> → Akses: <strong>Siapa saja (Anyone)</strong> → <strong>Terapkan</strong> & izinkan akses Drive.
+        <div style="width:100%;">
+          <div class="step-title">Terapkan (Deploy) sebagai Aplikasi Web</div>
+          <div class="step-desc">
+            • Klik tombol biru <strong>Terapkan (Deploy)</strong> → pilih <strong>Deployment baru</strong>.<br>
+            • Klik ikon <strong>roda gigi (⚙️)</strong> di samping <em>"Pilih jenis"</em> → pilih <strong>Aplikasi web</strong>.<br>
+            • <strong>Deskripsi:</strong> ketik <button type="button" class="copy-chip" onclick="copyText('v1', 'Deskripsi v1 disalin!')">📋 v1</button><br>
+            • <strong>Jalankan sebagai:</strong> pilih <strong>Saya (email Anda)</strong>.<br>
+            • <strong>Yang memiliki akses:</strong> wajib ubah menjadi <strong>Siapa saja</strong>.<br>
+            • Klik tombol <strong>Terapkan</strong>.
+          </div>
         </div>
       </div>
 
+      <!-- LANGKAH 4 -->
       <div class="ios-step">
         <div class="ios-step-num">4</div>
-        <div style="font-size:11.5px; line-height:1.4; width:100%;">
-          Tempel URL Web App (<code>/exec</code>):
-          <input type="url" id="personalGasUrlInput" style="margin-top:5px; font-size:11.5px;" placeholder="https://script.google.com/macros/s/.../exec" />
+        <div style="width:100%;">
+          <div class="step-title">Izinkan Akses Google Drive</div>
+          <div class="step-desc">
+            • Klik <strong>Izinkan akses</strong> → pilih akun Google Anda.<br>
+            • Jika muncul layar <em>"Google belum memverifikasi aplikasi ini"</em>, klik tulisan kecil <strong>Lanjutan (Advanced)</strong> di kiri bawah → klik <strong>Buka SiKinerja Pro Drive (tidak aman)</strong> → klik <strong>Izinkan</strong>.
+          </div>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-        <button type="button" class="btn btn-outline" onclick="clearPersonalGasUrl()">Default</button>
+      <!-- LANGKAH 5 -->
+      <div class="ios-step">
+        <div class="ios-step-num">5</div>
+        <div style="width:100%;">
+          <div class="step-title">Tempel URL Web App (/exec) & Tes</div>
+          <div class="step-desc">
+            Salin <strong>URL Aplikasi Web</strong> yang muncul (berakhiran <code>/exec</code>), tempel di kolom ini, lalu klik <strong>Simpan & Tes</strong>:
+          </div>
+          <input type="url" id="personalGasUrlInput" style="margin-top:6px; font-size:11.5px;" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+      </div>
+
+      <div style="font-size:10.5px; color:var(--text-muted); margin-bottom:9px; line-height:1.45; padding:0 2px;">
+        *Jika suatu saat mengubah isi script: klik <strong>Terapkan</strong> → <strong>Kelola deployment</strong> → ikon <strong>Pensil (Edit)</strong> → pada bagian <em>Versi</em> pilih <strong>Versi baru</strong> → <strong>Terapkan</strong>.
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="clearPersonalGasUrl()">Gunakan Default</button>
         <button type="button" id="btnSavePersonalGas" class="btn btn-gold" onclick="saveAndTestPersonalGasUrl()">Simpan & Tes</button>
       </div>
 
-      <!-- Tombol Instalasi Layar Utama (Untuk iPhone / Browser) -->
+      <!-- Tombol Instalasi Layar Utama -->
       <div id="modalInstallSection" style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.1);">
         <button type="button" class="btn btn-outline" style="width:100%;" onclick="closeModal('privateDriveModal'); triggerPwaInstall();">
           📲 Pasang di Layar Utama (iPhone / Android)
@@ -1024,7 +1088,6 @@
   <script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbynUf93fFHCOFY8lbIvBqHnlF-Nr2Zw-CCv8dhX0-nc8VB98PX4ZnIilnvp-Zxn605l/exec";
 
-    // DEFAULT RENCANA AKSI SESUAI GAMBAR E-KINERJA (1 - 7)
     const DEFAULT_RENCANA_AKSI = [
       "Melakukan bundle HAIs",
       "Melaksanakan ronde keperawatan",
@@ -1035,7 +1098,6 @@
       "Melakukan tindakan keperawatan sesuai SPO"
     ];
 
-    // DEFAULT TEMPLATE JUDUL / PROGRES HARIAN (BISA DIHAPUS / DIGANTI LINTAS PROFESI)
     const DEFAULT_PRESET_CHIPS = [
       "Pencegahan infeksi - Kepatuhan Bundle HAIs & Hand Hygiene",
       "Rekomendasi Bundle VAP: Elevasi kepala 30-45° & oral hygiene",
@@ -1049,71 +1111,97 @@
       "ronde keperawatan ruangan"
     ];
 
-    const PERSONAL_GAS_TEMPLATE = `function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var action = data.action;
-    var rootName = "SiKinerja Pro - Drive Pribadi";
-    var rootFolders = DriveApp.getFoldersByName(rootName);
-    var rootFolder = rootFolders.hasNext() ? rootFolders.next() : DriveApp.createFolder(rootName);
-
-    var dbFileName = "sikinerja_records.json";
-    var dbFiles = rootFolder.getFilesByName(dbFileName);
-    var dbFile = dbFiles.hasNext() ? dbFiles.next() : rootFolder.createFile(dbFileName, "[]", MimeType.PLAIN_TEXT);
-
-    if (action === "ping") {
-      return jsonOut({ status: "success", message: "Terhubung!" });
-    }
-
-    if (action === "upload") {
-      var subName = (data.rencanaAksi || "Kegiatan Umum").replace(/[\\\\/\\?%*:|"<>]/g, "-");
-      var subFolders = rootFolder.getFoldersByName(subName);
-      var subFolder = subFolders.hasNext() ? subFolders.next() : rootFolder.createFolder(subName);
-      subFolder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-
-      var bytes = Utilities.base64Decode(data.base64);
-      var blob = Utilities.newBlob(bytes, data.mimeType || "image/jpeg", data.fileName || ("bukti_" + Date.now() + ".jpg"));
-      var file = subFolder.createFile(blob);
-      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-
-      var record = {
-        id: data.clientId || ("rec_" + Date.now()),
-        rencanaAksi: data.rencanaAksi,
-        date: data.date,
-        time: data.time,
-        note: data.note,
-        fileUrl: file.getUrl(),
-        folderUrl: subFolder.getUrl(),
-        createdAt: new Date().toISOString()
-      };
-
-      var records = [];
-      try { records = JSON.parse(dbFile.getBlob().getDataAsString()); } catch (err) { records = []; }
-      records.unshift(record);
-      dbFile.setContent(JSON.stringify(records));
-
-      return jsonOut({ status: "success", record: record });
-    }
-
-    if (action === "getLinks") {
-      var list = [];
-      try { list = JSON.parse(dbFile.getBlob().getDataAsString()); } catch (err) { list = []; }
-      return jsonOut({ status: "success", records: list });
-    }
-
-    return jsonOut({ status: "error", message: "Aksi tidak dikenal" });
-  } catch (err) {
-    return jsonOut({ status: "error", message: err.toString() });
-  }
-}
-
-function doGet(e) {
-  return jsonOut({ status: "success", message: "SiKinerja Pro Personal Drive Aktif" });
-}
-
-function jsonOut(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}`;
+    // SCRIPT DRIVE PRIBADI (BEBAS SYNTAX ERROR & SIAP DEPLOY)
+    const PERSONAL_GAS_TEMPLATE = [
+      'function doPost(e) {',
+      '  try {',
+      '    var data = JSON.parse(e.postData.contents);',
+      '    var action = data.action;',
+      '    var rootName = "SiKinerja Pro - Drive Pribadi";',
+      '    var rootFolders = DriveApp.getFoldersByName(rootName);',
+      '    var rootFolder = rootFolders.hasNext() ? rootFolders.next() : DriveApp.createFolder(rootName);',
+      '',
+      '    var dbFileName = "sikinerja_records.json";',
+      '    var dbFiles = rootFolder.getFilesByName(dbFileName);',
+      '    var dbFile = dbFiles.hasNext() ? dbFiles.next() : rootFolder.createFile(dbFileName, "[]", MimeType.PLAIN_TEXT);',
+      '',
+      '    var records = [];',
+      '    try { records = JSON.parse(dbFile.getBlob().getDataAsString()); } catch (err) { records = []; }',
+      '',
+      '    if (action === "ping") {',
+      '      return jsonOut({',
+      '        status: "success",',
+      '        message: "Terhubung ke Google Drive Pribadi!",',
+      '        folderName: rootFolder.getName(),',
+      '        folderUrl: rootFolder.getUrl(),',
+      '        totalRecords: records.length',
+      '      });',
+      '    }',
+      '',
+      '    if (action === "upload") {',
+      '      var rawAksi = String(data.rencanaAksi || "Kegiatan Umum");',
+      '      var subName = rawAksi.replace(/[:*?"<>|]/g, "-").split("/").join("-").split("\\\\").join("-");',
+      '      var subFolders = rootFolder.getFoldersByName(subName);',
+      '      var subFolder = subFolders.hasNext() ? subFolders.next() : rootFolder.createFolder(subName);',
+      '      subFolder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
+      '',
+      '      var bytes = Utilities.base64Decode(data.base64);',
+      '      var blob = Utilities.newBlob(bytes, data.mimeType || "image/jpeg", data.fileName || ("bukti_" + Date.now() + ".jpg"));',
+      '      var file = subFolder.createFile(blob);',
+      '      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);',
+      '',
+      '      var record = {',
+      '        id: data.clientId || ("rec_" + Date.now()),',
+      '        fileId: file.getId(),',
+      '        rencanaAksi: rawAksi,',
+      '        date: data.date,',
+      '        time: data.time,',
+      '        note: data.note,',
+      '        fileUrl: file.getUrl(),',
+      '        folderUrl: subFolder.getUrl(),',
+      '        createdAt: new Date().toISOString()',
+      '      };',
+      '',
+      '      records.unshift(record);',
+      '      dbFile.setContent(JSON.stringify(records));',
+      '',
+      '      return jsonOut({ status: "success", record: record });',
+      '    }',
+      '',
+      '    if (action === "getLinks") {',
+      '      return jsonOut({ status: "success", records: records });',
+      '    }',
+      '',
+      '    if (action === "deleteLink") {',
+      '      var targetId = String(data.id || "");',
+      '      var kept = [];',
+      '      for (var i = 0; i < records.length; i++) {',
+      '        if (String(records[i].id) === targetId) {',
+      '          if (records[i].fileId) {',
+      '            try { DriveApp.getFileById(records[i].fileId).setTrashed(true); } catch (eDel) {}',
+      '          }',
+      '        } else {',
+      '          kept.push(records[i]);',
+      '        }',
+      '      }',
+      '      dbFile.setContent(JSON.stringify(kept));',
+      '      return jsonOut({ status: "success" });',
+      '    }',
+      '',
+      '    return jsonOut({ status: "error", message: "Aksi tidak dikenal" });',
+      '  } catch (err) {',
+      '    return jsonOut({ status: "error", message: err.toString() });',
+      '  }',
+      '}',
+      '',
+      'function doGet(e) {',
+      '  return jsonOut({ status: "success", message: "SiKinerja Pro Personal Drive Aktif" });',
+      '}',
+      '',
+      'function jsonOut(obj) {',
+      '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+      '}'
+    ].join('\n');
 
     let currentUser = null;
     let compressedBase64 = "";
@@ -1140,7 +1228,7 @@ function jsonOut(obj) {
       copyText(btnEl.getAttribute('data-copy') || '', toastMsg);
     }
 
-    // ================= MANAJEMEN RENCANA AKSI (TAMBAH, EDIT/GANTI, HAPUS) =================
+    // ================= MANAJEMEN RENCANA AKSI =================
     function loadUserRencanaAksi() {
       const key = currentUser ? `sikinerja_aksi_${currentUser.username}` : 'sikinerja_aksi_guest';
       const saved = localStorage.getItem(key);
@@ -1265,7 +1353,7 @@ function jsonOut(obj) {
       showToast('Dikembalikan ke daftar default.');
     }
 
-    // ================= MANAJEMEN TEMPLATE JUDUL / PROGRES HARIAN =================
+    // ================= MANAJEMEN TEMPLATE JUDUL =================
     function loadUserPresets() {
       const key = currentUser ? `sikinerja_presets_${currentUser.username}` : 'sikinerja_presets_guest';
       const saved = localStorage.getItem(key);
@@ -1368,15 +1456,18 @@ function jsonOut(obj) {
       return getPersonalGasUrl() || getAuthGasUrl();
     }
 
-    function updatePrivateDriveStatusUI() {
+    function updatePrivateDriveStatusUI(extraInfo = '') {
       if (!currentUser) return;
       const pUrl = getPersonalGasUrl();
       const info = document.getElementById('driveStatusInfo');
       if (info) {
-        info.innerText = pUrl
-          ? '✅ Terhubung ke Google Drive Pribadi Anda'
-          : 'ℹ️ Menggunakan penyimpanan server default';
-        info.style.color = pUrl ? '#6ee7b7' : 'var(--gold-light)';
+        if (pUrl) {
+          info.innerText = extraInfo || '✅ Terhubung ke Google Drive Pribadi (Folder: SiKinerja Pro - Drive Pribadi)';
+          info.style.color = '#6ee7b7';
+        } else {
+          info.innerText = 'ℹ️ Belum ditautkan (saat ini memakai server default)';
+          info.style.color = 'var(--gold-light)';
+        }
       }
     }
 
@@ -1389,32 +1480,32 @@ function jsonOut(obj) {
     }
 
     function copyPersonalScriptCode() {
-      copyText(PERSONAL_GAS_TEMPLATE, 'Kode script disalin!');
+      copyText(PERSONAL_GAS_TEMPLATE, 'Kode script Drive disalin!');
     }
 
     async function saveAndTestPersonalGasUrl() {
       if (!currentUser) return;
       const inputUrl = document.getElementById('personalGasUrlInput').value.trim();
-      if (!inputUrl || !inputUrl.startsWith('https://script.google.com/')) {
-        showToast('URL Apps Script tidak valid!');
+      if (!inputUrl || !inputUrl.startsWith('https://script.google.com/') || !inputUrl.endsWith('/exec')) {
+        showToast('URL harus dari script.google.com dan berakhiran /exec');
         return;
       }
 
       const btn = document.getElementById('btnSavePersonalGas');
       btn.disabled = true;
-      btn.innerText = 'Mengetes...';
+      btn.innerText = 'Menghubungkan...';
 
       try {
         const res = await callStorageBackend({ action: 'ping' }, inputUrl);
-        if (res.status !== 'success') throw new Error(res.message || 'Gagal');
+        if (res.status !== 'success') throw new Error(res.message || 'Gagal merespons');
 
         localStorage.setItem(`sikinerja_personal_gas_${currentUser.username}`, inputUrl);
-        updatePrivateDriveStatusUI();
+        updatePrivateDriveStatusUI(`✅ Terhubung! Folder "${res.folderName || 'SiKinerja Pro - Drive Pribadi'}" siap digunakan.`);
         closeModal('privateDriveModal');
-        showToast('✅ Drive Pribadi terhubung!');
+        showToast('✅ Database Drive Pribadi berhasil dibuat & terhubung!');
         syncLinksFromCloud(true);
       } catch (err) {
-        showToast('❌ Gagal terhubung. Pastikan akses Deploy: Siapa saja.');
+        showToast('❌ Gagal terhubung. Pastikan Script sudah di-Save (💾) & Deploy akses: Siapa saja.');
       } finally {
         btn.disabled = false;
         btn.innerText = 'Simpan & Tes';
@@ -1580,7 +1671,7 @@ function jsonOut(obj) {
       const t = document.getElementById('toast');
       t.innerText = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2400);
+      setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     // ================= OFFLINE QUEUE (INDEXEDDB) =================
@@ -2228,14 +2319,17 @@ function jsonOut(obj) {
       });
     }
 
-    function deleteLinkItem(recordId) {
+    async function deleteLinkItem(recordId) {
       if (!confirm('Hapus item link ini dari daftar?')) return;
       cachedLinks = cachedLinks.filter(r => r.id !== recordId);
       if (currentUser) {
         localStorage.setItem(`sikinerja_links_${currentUser.username}`, JSON.stringify(cachedLinks));
       }
       renderDashboardLinks();
-      showToast('Dihapus dari daftar.');
+      showToast('Dihapus.');
+      if (navigator.onLine) {
+        callStorageBackend({ action: 'deleteLink', id: recordId }).catch(() => {});
+      }
     }
 
     function renderDashboardLinks() {
